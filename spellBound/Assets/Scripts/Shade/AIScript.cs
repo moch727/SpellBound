@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Mail;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using NUnit.Framework.Internal;
+using Unity.Behavior;
 using Unity.Cinemachine;
 using Unity.Mathematics;
 using Unity.VisualScripting;
@@ -25,7 +27,8 @@ public class AIScript : MonoBehaviour
     {
         Balanced,
         Melee,
-        Ranged
+        Ranged,
+        Boss
     }
 
     //if melee type, it should do a ranged attack then approach?
@@ -54,8 +57,9 @@ public class AIScript : MonoBehaviour
 
     [SerializeField] EnemyHealth healthUI;
 
-    [HideInInspector]
+
     public GameObject target;
+    [HideInInspector]
     public bool canRotate = true;
     public bool canMove = true; //Enable this initially if spawning animation doesnt exist
 
@@ -67,6 +71,7 @@ public class AIScript : MonoBehaviour
         healthManager.initialize();
 
         agent = GetComponent<NavMeshAgent>();
+
 
         if (waypoints.Length == 0)
         {
@@ -104,43 +109,46 @@ public class AIScript : MonoBehaviour
 
         if (!death)
         {
+            // GetComponent<BehaviorGraphAgent>().SetVariableValue("Target", target);
+            // if (target == null)
+            // {
+            //     if (GetComponent<BehaviorGraphAgent>().GetVariable("PatrolPoints", out BlackboardVariable<List<GameObject>> l) && l.Value.Count > 0) GetComponent<BehaviorGraphAgent>().SetVariableValue("CurrentState", State.Patrol);
+            //     else GetComponent<BehaviorGraphAgent>().GetComponent<BehaviorGraphAgent>().SetVariableValue("CurrentState", State.Idle);
+            // }
+            // target = detection.target;
+
             checkForDetection();
-            if (this.target == null)
-            {
-                //agent.angularSpeed = 120f;
-                patrol();
-            }
+            if (target == null) patrol();
             else if (canMove) //Target found and can move
             {
+                // Debug.Log(Vector3.Distance(target.transform.position, gameObject.transform.position));
                 agent.SetDestination(target.transform.position);
                 agent.speed = enemyCombat.getCombatWalkSpeed();
                 float distanceToTarget = Vector3.Distance(gameObject.transform.position, target.transform.position);
 
-                if (distanceToTarget > enemyCombat.getMaxAttackRange() + 0.1f) //If distance is too far for ai to attack
+                if (distanceToTarget > enemyCombat.getMaxAttackRange() + 0.1f && state == AIState.None) //If distance is too far for ai to attack at all
                 {
                     enemyCombat.setCurrentAttack(null);
                 }
                 else if (enemyCombat.getCurrentAttack() == null)
                 {
-                    agent.stoppingDistance = enemyCombat.selectAttack(distanceToTarget, type).attackRange;
+                    EnemyCombat.AttackData ad = enemyCombat.selectAttack(distanceToTarget, type);
+                    agent.stoppingDistance = ad.attackRange;
                 }
 
                 if (distanceToTarget > agent.stoppingDistance)
                 {
-                    //agent.angularSpeed = 120f;
                     enemyAnimator.animateWalk(true);
                 }
                 else
                 {
-                    //Quaternion r = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation((target.transform.position - transform.position).normalized), 360f);
-                    //Mathf.Abs(transform.rotation.eulerAngles.y - r.eulerAngles.y) < 90
-                    //agent.angularSpeed = 360f;
-
-                    if (state == AIState.None) //verify if center of ai is blocked by obstacle? also check if ai is facing player
-                    {
-                        enemyAnimator.animateAttack();
-                        state = AIState.Attack;
-                    }
+                    enemyAnimator.animateAttack();
+                    state = AIState.Attack;
+                    // if (state == AIState.None) //verify if center of ai is blocked by obstacle? also check if ai is facing player
+                    // {
+                    //     enemyAnimator.animateAttack();
+                    //     state = AIState.Attack;
+                    // }
                 }
             }
         }
@@ -160,7 +168,7 @@ public class AIScript : MonoBehaviour
                 else
                 {
                     Vector3 targetScale = Vector3.one * targetSize;
-                    targetScale.y = 0;
+                    targetScale.y = 0.04f;
                     mud.transform.localScale = Vector3.MoveTowards(mud.transform.localScale, targetScale, Time.deltaTime * targetSize * 2f);
                 }
 
@@ -174,11 +182,22 @@ public class AIScript : MonoBehaviour
         return healthManager;
     }
 
+    public void selectAttack()
+    {
+        float distanceToTarget = Vector3.Distance(gameObject.transform.position, target.transform.position);
+        // agent.stoppingDistance = enemyCombat.selectAttack(distanceToTarget, type).attackRange;
+        GetComponent<BehaviorGraphAgent>().SetVariableValue("StopDistance", (float) enemyCombat.selectAttack(distanceToTarget, type).attackRange);
+        if (state == AIState.None) //verify if center of ai is blocked by obstacle? also check if ai is facing player
+        {
+            enemyAnimator.animateAttack();
+            state = AIState.Attack;
+        }
+    }
     private void prepareForDeath()
     {
         agent.speed = 0;
         GetComponent<Collider>().enabled = false;
-
+        if(enemyCombat.spellObject != null) Destroy(enemyCombat.spellObject);
         enemyAnimator.animateDeath();
 
         if (!mud.activeSelf)

@@ -1,8 +1,11 @@
+using System;
+using System.Linq;
 using UnityEngine;
 
 public class GateScript : MonoBehaviour
 {
     public GameObject[] objectives;
+    [SerializeField] GameObject[] extraEffects;
     private Animator animator;
 
     [Header("CutScene")]
@@ -18,6 +21,7 @@ public class GateScript : MonoBehaviour
 
     private void Awake()
     {
+        Array.ForEach(extraEffects, obj => obj.SetActive(false));
         animator = GetComponent<Animator>();
         animator.enabled = false;
         if(cam != null) cam.enabled = false;
@@ -54,6 +58,7 @@ public class GateScript : MonoBehaviour
                 }
                 if (screenFXController.state == ScreenFXController.ScreenState.FadingOut && startFade)
                 {
+
                     animator.enabled = true;
                     if (transitionCam.CompareTo("CutScene") == 0)
                     {
@@ -73,6 +78,10 @@ public class GateScript : MonoBehaviour
         }   
     }
 
+    public void TriggerExtra()
+    {
+        if (extraEffects.Length > 0) Array.ForEach(extraEffects, obj => obj.SetActive(true));
+    }
     public void TriggerFade(string transitionCam)
     {
         this.transitionCam = transitionCam;

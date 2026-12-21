@@ -29,12 +29,14 @@ public class ScreenFXController : MonoBehaviour
     public ScreenState state;
     void Start()
     {
+        darkenEffect.SetFloat("_ScreenIntensity", 2f);
         darkenEffect.SetFloat("_ScreenPower", 0f);
+        state = ScreenState.Black;
         Fadeout();
         Debug.Log(state);
     }
 
-    void LateUpdate()
+    void Update()
     {
         if (player != null && state == ScreenState.None && player.currentAction != PlayerScript.Action.CutScene && player.currentAction != PlayerScript.Action.Dead) ManageHurtEffect();
         if (state == ScreenState.FadeInOut) ManageFadeInOut();
@@ -61,7 +63,6 @@ public class ScreenFXController : MonoBehaviour
     }
     void ManageFade(float value)
     {
-        Debug.Log("called");
         darkenEffect.SetFloat("_ScreenPower", Mathf.MoveTowards(darkenEffect.GetFloat("_ScreenPower"), value, Time.deltaTime * fadeSpeed));
 
         if (Mathf.Abs(value - darkenEffect.GetFloat("_ScreenPower")) < 0.001f)

@@ -31,15 +31,13 @@ public class DetectionScript : MonoBehaviour
     private void Update()
     {
 
-        isVisible = target != null ? inLineOfSight() && Physics.Raycast(transform.position, ((target.transform.position + Vector3.up * 1.5f + transform.forward * 0.5f) - transform.position).normalized, out RaycastHit hit, aggroRange, layersToHit) && hit.collider.CompareTag("Player") : false;
-        if (target != null)
-        {
-            transform.forward = ((target.transform.position + Vector3.up * 0.5f) - transform.position).normalized;
-            //Debug.Log(Physics.Raycast(transform.position, ((target.transform.position + Vector3.up) - transform.position).normalized, out RaycastHit hit2, aggroRange, layersToHit) && hit2.collider.CompareTag("Player"));
-        }
+        isVisible = target != null ? canBeSeen() && inLineOfSight() : false;
+        // if (target != null)
+        // {
+        //     transform.forward = (target.transform.position + Vector3.up * 0.5f - transform.position).normalized;
+        // }
         //Ignore light layer to prevent the light hitboxes from interfering
 
-        //if (target != null) Debug.Log(Vector3.Distance(transform.position, target.transform.position));
         if (target != null && Vector3.Distance(transform.position, target.transform.position) >= aggroRange) //remove vertical distance difference
         {
             detected = false;
@@ -47,6 +45,16 @@ public class DetectionScript : MonoBehaviour
         }
 
         if(runbackDetector != null && transform.position == initialPosition) runbackDetector.enabled = false; 
+    }
+
+    public bool IsFullyVisible()
+    {
+        return inLineOfSight() && canBeSeen();
+    }
+
+    private bool canBeSeen()
+    {
+        return Physics.Raycast(transform.position, (target.transform.position + Vector3.up * 1.5f + transform.forward * 0.5f - transform.position).normalized, out RaycastHit hit, aggroRange, layersToHit) && hit.collider.CompareTag("Player");
     }
 
     private bool inLineOfSight() //Is the object actually facing the target?
@@ -61,8 +69,9 @@ public class DetectionScript : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player")) //Physics.Raycast(transform.position, (other.transform.position - transform.position).normalized, out RaycastHit hit, radius) && hit.collider.CompareTag("Player"
+        if (other.CompareTag("Player")) 
         {
+            //Player has entered visible range
             detected = true;
             target = other.gameObject;
         }

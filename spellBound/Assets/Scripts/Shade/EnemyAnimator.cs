@@ -1,3 +1,4 @@
+using Unity.Behavior;
 using UnityEngine;
 
 public class EnemyAnimator : MonoBehaviour
@@ -46,6 +47,7 @@ public class EnemyAnimator : MonoBehaviour
     {
         aiScript.canMove = true;
         aiScript.canRotate = true;
+        GetComponent<BehaviorGraphAgent>().SetVariableValue("canRotate", false);
         aiScript.state = AIScript.AIState.None;
         // if (attachPoint != null) attachPoint.rotation = Quaternion.identity;
         enemyCombat.setCurrentAttack(null);

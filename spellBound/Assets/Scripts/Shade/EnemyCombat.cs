@@ -1,3 +1,4 @@
+using Unity.Behavior;
 using UnityEngine;
 
 public class EnemyCombat : MonoBehaviour
@@ -20,9 +21,6 @@ public class EnemyCombat : MonoBehaviour
     //[HideInInspector] 
     private AttackData currentAttack = null;
 
-    //For melee enemies
-    [SerializeField] MeleeHitbox damageBox;
-
     //For ranged enemies
     [HideInInspector] public GameObject spellObject;
     [SerializeField] Transform attachPoint; //Where the spell is generated
@@ -36,7 +34,9 @@ public class EnemyCombat : MonoBehaviour
         aiScript = GetComponent<AIScript>();
         enemyAnimator = GetComponent<EnemyAnimator>();
 
+        //Sort attacklist by attack range
         maxAttackRange = attackList[attackList.Length - 1].attackRange;
+//        GetComponent<BehaviorGraphAgent>().SetVariableValue("AttackDistance", (int) maxAttackRange);
     }
     public float getCombatWalkSpeed()
     {
@@ -59,28 +59,41 @@ public class EnemyCombat : MonoBehaviour
         int validAttack = 0;
         int shortestAttack = 0;
 
-        if (attackList.Length == 1)
-        {
-            validAttack = 1;
-        }
+        if (attackList.Length == 1) currentAttack = attackList[0];
         else
         {
-            while (validAttack < attackList.Length)
+            while (validAttack < attackList.Length) //check each attack, find the longest one thats less than distance to target
             {
                 if (attackList[validAttack].attackRange > distanceToTarget) break;
                 validAttack++;
             }
 
 
-            if (type == AIScript.AIBehaviour.Ranged && distanceToTarget > 3f)
+            if (type == AIScript.AIBehaviour.Ranged) //If distance to target is higher than "melee range" ignore them
             {
-                while (attackList[shortestAttack].attackRange < 3f)
+                if(distanceToTarget >= 4f)
                 {
-                    shortestAttack++;
+                    while (attackList[shortestAttack].attackRange <= 4f)
+                    {
+                        shortestAttack++;
+                    }
                 }
+                else
+                {
+                    validAttack = 0;
+                    while(attackList[validAttack].attackRange <= 4f)
+                    {
+                        validAttack++;
+                    }
+                }
+
             }
+            else if(type == AIScript.AIBehaviour.Boss)
+            {
+                //Do attacks based off closest range to the current distance
+            }
+            currentAttack = attackList[UnityEngine.Random.Range(shortestAttack, validAttack)]; //select ones from the shortest to the longest
         }
-        currentAttack = attackList[UnityEngine.Random.Range(shortestAttack, validAttack)];
         return currentAttack;
     }
 

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 67d10f8f35915804aacd4258fbf3e65e
+guid: cb8860828fd147c4b9d559be413245af
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -43,13 +43,13 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteBorder: {x: 255, y: 173, z: 248, w: 178}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -110,13 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Crosshair_0
+      name: InventoryBox_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 18
-        width: 66
-        height: 29
+        x: 152
+        y: 92
+        width: 396
+        height: 516
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -125,30 +125,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: deaec99d0b3431d45a06752bb9b0286d
-      internalID: -557586341
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Crosshair_1
-      rect:
-        serializedVersion: 2
-        x: 29
-        y: 0
-        width: 14
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e8951d6e09d8774d878ae99f15a44db
-      internalID: 532670749
+      spriteID: 121aabd6150a8d14ab9a1946b03bee90
+      internalID: -1937301131
       vertices: []
       indices: 
       edges: []
@@ -157,8 +135,8 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f896bedfaeb86ba4ca85be5499e1e18c
-    internalID: 0
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
@@ -167,8 +145,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Crosshair_0: -557586341
-      Crosshair_1: 532670749
+      InventoryBox_0: -1937301131
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
