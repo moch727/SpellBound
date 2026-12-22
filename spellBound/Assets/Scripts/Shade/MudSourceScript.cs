@@ -14,23 +14,25 @@ public class MudSourceScript : MonoBehaviour, ISpellBehaviour
     public void triggerSpell(GameObject owner)
     {
         //Fire in three directions forward, and play impact animation
-        for(int i = 0; i < castNumber; i++)
+        for (int i = 0; i < castNumber; i++)
         {
-            GameObject newMud = GameObject.Instantiate(spellObject, transform.position, transform.rotation);
-            calculateTargetPosition(i, newMud.GetComponent<SpellScript>());
-            newMud.GetComponent<SpellScript>().owner = owner;
-            newMud.GetComponent<SpellScript>().shoot();
+            GameObject newMud = GameObject.Instantiate(spellObject, transform.position, Quaternion.identity);
+            SpellScript mudSS = newMud.GetComponent<SpellScript>();
+
+            calculateTargetPosition(i, mudSS, owner.GetComponent<AIScript>());
+            mudSS.owner = owner;
+            mudSS.shoot();
         }
         spellScript.DestroySpell();
     }
 
-    private void calculateTargetPosition(int index, SpellScript s)
+    private void calculateTargetPosition(int index, SpellScript s, AIScript owner)
     {
         Transform t = Transform.Instantiate(spellScript.owner.transform);
         t.Rotate(t.up * 45f);
         t.Rotate(t.up * -45f * index);
 
-        Vector3 targetPosition = t.position + t.forward * 5f;
+        Vector3 targetPosition = t.position + t.forward * Vector3.Distance(owner.transform.position, owner.target.transform.position);
         s.transform.rotation = t.rotation;
         s.targetPosition = targetPosition;
         Destroy(t.gameObject);
