@@ -39,6 +39,8 @@ public class AIScript : MonoBehaviour
     private int index = 0;
     private Vector3 startPosition;
     private Quaternion startRotation;
+    
+    [HideInInspector]
     public NavMeshAgent agent;
 
     public float patrolWalkSpeed;
@@ -75,7 +77,6 @@ public class AIScript : MonoBehaviour
 
         if (waypoints.Length == 0)
         {
-            
             startPosition = transform.position;
             startRotation = transform.rotation;
         }
@@ -102,7 +103,8 @@ public class AIScript : MonoBehaviour
             healthUI.meleeAIScript = null;
         }
 
-        if (healthManager.getHealth() <= 0) //Reset everything for death
+        //Reset everything for death
+        if (healthManager.getHealth() <= 0) 
         {
             prepareForDeath();
         }
@@ -142,6 +144,7 @@ public class AIScript : MonoBehaviour
                 }
                 else
                 {
+                    // Debug.Log("attack");
                     enemyAnimator.animateAttack();
                     state = AIState.Attack;
                     // if (state == AIState.None) //verify if center of ai is blocked by obstacle? also check if ai is facing player
@@ -260,13 +263,14 @@ public class AIScript : MonoBehaviour
 
             }
         }
-        else if (targetFound && detection.target == null)
+        else if (targetFound && detection.target == null) //Lost sight of target and too far to detect
         {
             enemyAnimator.animateWalk(false);
             enemyAnimator.setWalkType(0);
 
             target = null;
             targetFound = false;
+            enemyAnimator.ResetState();
             agent.ResetPath();
             //if (detection.runbackDetector != null) detection.runbackDetector.enabled = true;
         }

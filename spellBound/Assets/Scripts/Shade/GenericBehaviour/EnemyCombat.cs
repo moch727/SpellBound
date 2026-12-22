@@ -1,3 +1,4 @@
+using System;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -35,6 +36,7 @@ public class EnemyCombat : MonoBehaviour
         enemyAnimator = GetComponent<EnemyAnimator>();
 
         //Sort attacklist by attack range
+        Array.Sort(attackList, (attack1, attack2) => attack1.attackRange - attack2.attackRange);
         maxAttackRange = attackList[attackList.Length - 1].attackRange;
 //        GetComponent<BehaviorGraphAgent>().SetVariableValue("AttackDistance", (int) maxAttackRange);
     }
@@ -108,7 +110,7 @@ public class EnemyCombat : MonoBehaviour
     public void CreateSpell(GameObject o)
     {
         if(attachPoint != null) attachPoint.rotation = Quaternion.identity;
-        spellObject = GameObject.Instantiate(o, attachPoint.position, Quaternion.identity, attachPoint);
+        spellObject = GameObject.Instantiate(o, attachPoint.position, transform.rotation, attachPoint);
         spellObject.GetComponent<SpellScript>().owner = gameObject;
 
         if (o.GetComponent<SpellLocomotionScript>() != null)

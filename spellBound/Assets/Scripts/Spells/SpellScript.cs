@@ -22,6 +22,7 @@ public class SpellScript : MonoBehaviour, IHitbox
 
     public float damage;
     public int lightcost;
+    public Vector3 targetPosition;
 
     //[HideInInspector]
     public GameObject owner;
@@ -45,12 +46,17 @@ public class SpellScript : MonoBehaviour, IHitbox
         }
     }
 
+    public void DestroySpell()
+    {
+        if (impactEffect != null) GameObject.Instantiate(impactEffect, transform.position, transform.rotation);
+        if (spellType == SpellType.Projectile) Destroy(gameObject);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.GetComponent<EntityHealthScript>() != null && ((other.gameObject.CompareTag("Enemy") && owner.CompareTag("Player")) || (other.gameObject.CompareTag("Player") && owner.CompareTag("Enemy"))))
         {
-            if (impactEffect != null) GameObject.Instantiate(impactEffect, transform.position, transform.rotation);
-            if (spellType == SpellType.Projectile) Destroy(gameObject);
+            DestroySpell();
         }
         else if (!owner.CompareTag("Player") && other.GetComponent<ShieldScript>() != null)
         {

@@ -40,6 +40,7 @@ public class DetectionScript : MonoBehaviour
 
         if (target != null && Vector3.Distance(transform.position, target.transform.position) >= aggroRange) //remove vertical distance difference
         {
+            Debug.Log("Cant be found");
             detected = false;
             target = null;
         }

@@ -47,8 +47,9 @@ public class EnemyAnimator : MonoBehaviour
     {
         aiScript.canMove = true;
         aiScript.canRotate = true;
-        GetComponent<BehaviorGraphAgent>().SetVariableValue("canRotate", false);
+        //GetComponent<BehaviorGraphAgent>().SetVariableValue("canRotate", false);
         aiScript.state = AIScript.AIState.None;
+        animator.ResetTrigger("Attack");
         // if (attachPoint != null) attachPoint.rotation = Quaternion.identity;
         enemyCombat.setCurrentAttack(null);
         aiScript.agent.enabled = true;

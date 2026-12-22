@@ -606,7 +606,7 @@ ParticleSystem:
     gravitySource: 0
     maxNumParticles: 1000
     customEmitterVelocity: {x: 0, y: 0, z: 0}
-    size3D: 1
+    size3D: 0
     rotation3D: 0
     gravityModifier:
       serializedVersion: 2
@@ -4566,7 +4566,7 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.20262916
+          time: 0.08249019
           value: 0
           inSlope: -1.0083123
           outSlope: 0
@@ -39681,7 +39681,7 @@ MonoBehaviour:
   animID: 0
   damage: 5
   lightcost: 5
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!114 &3852944165338639690
 MonoBehaviour:
@@ -39713,7 +39713,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 64
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
