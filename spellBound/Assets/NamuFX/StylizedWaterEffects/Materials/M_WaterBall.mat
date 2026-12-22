@@ -86,6 +86,8 @@ Material:
     m_Floats:
     - _AlphaClip: 0
     - _AlphaToMask: 0
+    - _BUILTIN_QueueControl: -1
+    - _BUILTIN_QueueOffset: 0
     - _Blend: 0
     - _CastShadows: 0
     - _ClampTexture: 0
@@ -118,6 +120,7 @@ Material:
     - _MaskTiling: {r: 1, g: 1, b: 0, a: 0}
     - _NoiseTiling: {r: 3, g: 2, b: 0, a: 0}
     - _NosieScroll: {r: 1, g: -1, b: 0, a: 0}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 0}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -8,10 +8,3 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 625f186215c104763be7675aa2d941aa, type: 3}
-AssetOrigin:
-  serializedVersion: 1
-  productId: 270114
-  packageName: Stylized Water Effect Pack
-  packageVersion: 1.0
-  assetPath: Assets/NamuFX/StylizedWaterEffects/Shaders/SH_Water_Base.shadergraph
-  uploadId: 640167

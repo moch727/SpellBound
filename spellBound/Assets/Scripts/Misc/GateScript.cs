@@ -1,8 +1,11 @@
+using System;
+using System.Linq;
 using UnityEngine;
 
 public class GateScript : MonoBehaviour
 {
     public GameObject[] objectives;
+    [SerializeField] GameObject[] extraEffects;
     private Animator animator;
 
     [Header("CutScene")]
@@ -15,10 +18,10 @@ public class GateScript : MonoBehaviour
 
     [HideInInspector]
     public bool objectivesComplete = false;
-    private bool startMoving;
 
     private void Awake()
     {
+        Array.ForEach(extraEffects, obj => obj.SetActive(false));
         animator = GetComponent<Animator>();
         animator.enabled = false;
         if(cam != null) cam.enabled = false;
@@ -55,21 +58,18 @@ public class GateScript : MonoBehaviour
                 }
                 if (screenFXController.state == ScreenFXController.ScreenState.FadingOut && startFade)
                 {
+
                     animator.enabled = true;
                     if (transitionCam.CompareTo("CutScene") == 0)
                     {
-                        player.currentAction = PlayerScript.Action.CutScene;
-                        player.ResetAnimation();
-                        player.cam.SetActive(false);
+                        player.setCutSceneState();
                         cam.enabled = true;
-                        player.UIManager.GetComponent<Canvas>().enabled = false;
                     }
                     else
                     {
-                        player.currentAction = PlayerScript.Action.None;
-                        player.cam.SetActive(true);
+                        player.disableCutSceneState();
+
                         cam.enabled = false;
-                        player.UIManager.GetComponent<Canvas>().enabled = true;
                         startFade = true;
                         cutSceneComplete = true;
                     }
@@ -78,6 +78,10 @@ public class GateScript : MonoBehaviour
         }   
     }
 
+    public void TriggerExtra()
+    {
+        if (extraEffects.Length > 0) Array.ForEach(extraEffects, obj => obj.SetActive(true));
+    }
     public void TriggerFade(string transitionCam)
     {
         this.transitionCam = transitionCam;
