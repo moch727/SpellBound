@@ -52,7 +52,7 @@ public class FireBarrageScript : MonoBehaviour
 
             spellObject = GameObject.Instantiate(projectile, randomPosition, transform.rotation);
             spellObject.transform.position += transform.forward * 1f;
-            spellObject.GetComponent<SpellScript>().owner = gameObject;
+            spellObject.GetComponent<SpellScript>().SetOwner(gameObject);
 
             spellObject.GetComponent<SpellScript>().shoot();
             yield return new WaitForSeconds(FIREINTERVAL);

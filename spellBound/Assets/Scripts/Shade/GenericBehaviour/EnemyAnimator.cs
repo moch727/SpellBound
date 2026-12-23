@@ -58,10 +58,15 @@ public class EnemyAnimator : MonoBehaviour
     {
         aiScript.canMove = true;
     }
+    public void StopTracking()
+    {
+        aiScript.canRotate = false;
+        //aiScript.canMove = false;
+    }
     public void PrepareAttack(GameObject o)
     {
         aiScript.canMove = false;
-        aiScript.canRotate = false;
+        //aiScript.canRotate = false;
         aiScript.agent.ResetPath();
         if (o != null)
         {

@@ -20,8 +20,6 @@ public class UIManager : MonoBehaviour
 
     [Header("MagicSlots")]
     [SerializeField] MagicSlotUIManager magicSlotUIManager;
-    [SerializeField] Image spellIcon;
-
     [SerializeField] GameObject interactText;
 
 
@@ -33,7 +31,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] Button continueButton;
 
     [SerializeField] ScreenFXController screenFXController;
-    private Stack<GameObject> panelStack = new Stack<GameObject>();
     private void Awake()
     {
         interactText.SetActive(false);
@@ -90,11 +87,10 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    void UpdateSpellSlots()
+    public void DisplayMainUI(bool enable)
     {
-        spellIcon.sprite = player.combat.currentSpell().GetComponent<SpellScript>().spellIcon;
+        gameplayUI.enabled = enable;
     }
-
     public void ShowFurnaceBox()
     {
         furnaceScreenManager.DisplayFurnacePanel(player.combat);

@@ -111,12 +111,12 @@ public class EnemyCombat : MonoBehaviour
     {
         if(attachPoint != null) attachPoint.rotation = Quaternion.identity;
         spellObject = GameObject.Instantiate(o, attachPoint.position, Quaternion.identity, attachPoint);
-        spellObject.GetComponent<SpellScript>().owner = gameObject;
+        spellObject.GetComponent<SpellScript>().SetOwner(gameObject);
 
         if (o.GetComponent<SpellLocomotionScript>() != null)
         {
             attachPoint.rotation = Quaternion.LookRotation((aiScript.target.transform.position - transform.position).normalized);
-            spellObject.GetComponent<SpellScript>().owner = attachPoint.gameObject;
+            spellObject.GetComponent<SpellScript>().SetOwner(attachPoint.gameObject);
         }
     }
     public void FireSpell()

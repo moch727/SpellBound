@@ -14713,8 +14713,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d6ffce35164f22458269a444d688c42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  otherProjectiles:
-  - {fileID: 0}
+  otherProjectiles: []
   impactEffect: {fileID: 6361997728236094490, guid: 4f5c7e7479bf73b49b077eb0e97fa957, type: 3}
   spellName: Fireball
   spellType: 0
@@ -14722,7 +14721,7 @@ MonoBehaviour:
   animID: 1
   damage: 10
   lightcost: 5
-  lightPrefab: {fileID: 2255429620553930700, guid: 04588f82c2da80745a83da1a1ec1feed, type: 3}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!114 &3932691787784589092
 MonoBehaviour:

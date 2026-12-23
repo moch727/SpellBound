@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using UnityEngine;
 
@@ -10,9 +11,8 @@ public class GateScript : MonoBehaviour
 
     [Header("CutScene")]
     [SerializeField] Camera cam;
-    [SerializeField] ScreenFXController screenFXController;
+    [SerializeField] BlackFadeScript blackFade;
     [SerializeField] PlayerScript player;
-    private string transitionCam = "CutScene";
     private bool startFade;
     private bool cutSceneComplete;
 
@@ -51,40 +51,44 @@ public class GateScript : MonoBehaviour
             }
             else
             {
-                if (!startFade)
-                {
-                    screenFXController.EnableFadeInOut();
-                    startFade = true;
-                }
-                if (screenFXController.state == ScreenFXController.ScreenState.FadingOut && startFade)
-                {
-
-                    animator.enabled = true;
-                    if (transitionCam.CompareTo("CutScene") == 0)
-                    {
-                        player.setCutSceneState();
-                        cam.enabled = true;
-                    }
-                    else
-                    {
-                        player.disableCutSceneState();
-
-                        cam.enabled = false;
-                        startFade = true;
-                        cutSceneComplete = true;
-                    }
-                }
+                StartCoroutine(GateCutscene());
+                cutSceneComplete = true;
             }
         }   
+    }
+
+    IEnumerator GateCutscene()
+    {
+        //Initial fade in and out
+        startFade = true;
+        yield return new WaitForSeconds(blackFade.StartFade(0.5f));
+        cam.enabled = true;
+        player.setCutSceneState();
+        yield return new WaitForSeconds(blackFade.StartFade(0));
+        animator.enabled = true;
+
+        //wait for callback
+        while (startFade)
+        {
+            yield return null;
+        }
+
+        //Return fade in and out
+        yield return new WaitForSeconds(blackFade.StartFade(0.5f));
+        player.disableCutSceneState();
+        cam.enabled = false;
+        yield return new WaitForSeconds(blackFade.StartFade(0));
+        yield break;
+
+
     }
 
     public void TriggerExtra()
     {
         if (extraEffects.Length > 0) Array.ForEach(extraEffects, obj => obj.SetActive(true));
     }
-    public void TriggerFade(string transitionCam)
+    public void TriggerFade()
     {
-        this.transitionCam = transitionCam;
         startFade = false;
     }
 }

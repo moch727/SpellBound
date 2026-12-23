@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 public interface ISpellBehaviour
 {
@@ -26,6 +27,7 @@ public class SpellScript : MonoBehaviour, IHitbox
 
     //[HideInInspector]
     public GameObject owner;
+    private String ownerTag;
     public float getDamage()
     {
         return damage;
@@ -33,7 +35,14 @@ public class SpellScript : MonoBehaviour, IHitbox
 
     public bool isOwner(string target)
     {
-        return owner.CompareTag(target);
+        //owner.CompareTag(target)
+        return ownerTag.CompareTo(target) == 0;
+    }
+
+    public void SetOwner(GameObject owner)
+    {
+        this.owner = owner;
+        ownerTag = owner.tag;
     }
 
     public void shoot()
@@ -54,11 +63,13 @@ public class SpellScript : MonoBehaviour, IHitbox
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<EntityHealthScript>() != null && ((other.gameObject.CompareTag("Enemy") && owner.CompareTag("Player")) || (other.gameObject.CompareTag("Player") && owner.CompareTag("Enemy"))))
+        //((other.gameObject.CompareTag("Enemy") && owner.CompareTag("Player")) || (other.gameObject.CompareTag("Player") && owner.CompareTag("Enemy")))
+        if (other.GetComponent<EntityHealthScript>() != null && !other.CompareTag(ownerTag))
         {
             DestroySpell();
         }
-        else if (!owner.CompareTag("Player") && other.GetComponent<ShieldScript>() != null)
+        //!owner.CompareTag("Player")
+        else if (ownerTag.CompareTo("Player") != 0 && other.GetComponent<ShieldScript>() != null)
         {
             Destroy(gameObject);
         }

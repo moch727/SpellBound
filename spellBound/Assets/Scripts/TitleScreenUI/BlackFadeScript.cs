@@ -28,18 +28,19 @@ public class BlackFadeScript : MonoBehaviour
     {
         screen.enabled = true;
         StartCoroutine(Fade(targetAlpha));
-        return fadeDuration;
+        return Mathf.Abs(targetAlpha - currentColor.a) / fadeSpeed;
     }
 
     IEnumerator Fade(float targetAlpha)
     {
-        while (currentColor.a != targetAlpha)
+        while (Mathf.Abs(targetAlpha - currentColor.a) > 0.005f)
         {
             currentColor.a = Mathf.MoveTowards(currentColor.a, targetAlpha, fadeSpeed * Time.deltaTime);
             screen.color = currentColor;
 
             yield return null;
         }
-        screen.enabled = !(targetAlpha == 0);
+        yield break;
+        //screen.enabled = !(targetAlpha == 0);
     }
 }

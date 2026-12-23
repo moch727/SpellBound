@@ -47,7 +47,7 @@ Material:
     m_Floats:
     - _ColorMask: 15
     - _ScreenIntensity: 2
-    - _ScreenPower: 0.38128707
+    - _ScreenPower: 1.8189628
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0

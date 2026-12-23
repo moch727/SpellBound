@@ -11,7 +11,7 @@ public class AttackRotator : StateMachineBehaviour
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        if (animator.GetComponent<AIScript>().target != null && animator.GetComponent<AIScript>().canRotate && animator.GetComponent<AIScript>().canMove) // && animator.GetComponent<MeleeAIScript>().canRotate && animator.GetComponent<MeleeAIScript>().canMove
+        if (animator.GetComponent<AIScript>().target != null && animator.GetComponent<AIScript>().canRotate) // && animator.GetComponent<AIScript>().canMove
         {
             Vector3 direction = (animator.GetComponent<AIScript>().target.transform.position - animator.transform.position).normalized;
             animator.transform.rotation = Quaternion.Slerp(animator.transform.rotation, Quaternion.LookRotation(direction), 0.1f);

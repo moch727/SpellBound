@@ -20,7 +20,7 @@ public class MudSourceScript : MonoBehaviour, ISpellBehaviour
             SpellScript mudSS = newMud.GetComponent<SpellScript>();
 
             calculateTargetPosition(i, mudSS, owner.GetComponent<AIScript>());
-            mudSS.owner = owner;
+            mudSS.SetOwner(owner);
             mudSS.shoot();
         }
         spellScript.DestroySpell();

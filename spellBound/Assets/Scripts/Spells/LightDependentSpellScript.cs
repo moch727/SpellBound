@@ -12,12 +12,12 @@ public class LightDependentSpellScript : MonoBehaviour
         foreach(Transform t in locations.Where(t => t != null))
         {
             SpellScript spell = GameObject.Instantiate(spellObject, t.position, t.rotation).GetComponent<SpellScript>(); //what if light is on wall?
-            spell.owner = player;
+            spell.SetOwner(player);
             spell.damage = attackDamage;
 
             for (int j = 0; j < spell.GetComponent<SpellScript>().otherProjectiles.Length; j++)
             {
-                spell.GetComponent<SpellScript>().otherProjectiles[j].GetComponent<SpellScript>().owner = gameObject;
+                spell.GetComponent<SpellScript>().otherProjectiles[j].GetComponent<SpellScript>().SetOwner(gameObject);
             }
         }
     }

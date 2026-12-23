@@ -15,12 +15,12 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "HoldLight",
+                    "name": "CastSpell",
                     "type": "Button",
                     "id": "1fce875a-275f-4057-8643-7ed21bc8e4b4",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Hold",
+                    "interactions": "",
                     "initialStateCheck": false
                 },
                 {
@@ -106,7 +106,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "HoldLight",
+                    "action": "CastSpell",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

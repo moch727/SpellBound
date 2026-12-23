@@ -85,13 +85,13 @@ public class PlayerScript : MonoBehaviour
         currentAction = Action.CutScene;
         animator.ResetAnimation();
         cam.SetActive(false);
-        UIManager.GetComponent<Canvas>().enabled = false;
+        UIManager.DisplayMainUI(false);
     }
     public void disableCutSceneState()
     {
         currentAction = PlayerScript.Action.None;
         cam.SetActive(true);
-        UIManager.GetComponent<Canvas>().enabled = true;        
+        UIManager.DisplayMainUI(true);
     }
     public void ResetCam()
     {
@@ -100,12 +100,17 @@ public class PlayerScript : MonoBehaviour
 
         cam.SetActive(true);
     }
+    public void SetDeathCamSettings()
+    {
+        firstPersonCam.GetComponent<PlayerCameraScript>().SetDeathCam(true);
+    }
     public void ResetCharacter() //For respawn after gameover
     {
         currentAction = Action.None;
         animator.ResetAnimation();
         combat.ResetStats();
         transform.position = checkPoint.transform.position;
+        firstPersonCam.GetComponent<PlayerCameraScript>().SetDeathCam(false);
     }
     public void OnInteract()
     {
@@ -120,8 +125,19 @@ public class PlayerScript : MonoBehaviour
         {
             GetComponent<Rigidbody>().linearVelocity = Vector3.zero; //freeze motion
             animator.setToNeutral();
+            combat.cast(true);
             animator.animateAttack();
-            combat.cast();
+            currentAction = Action.Attack;
+        }
+    }
+    public void OnCastSpell()
+    {
+        if (currentAction == Action.None)
+        {
+            GetComponent<Rigidbody>().linearVelocity = Vector3.zero; //freeze motion
+            animator.setToNeutral();
+            combat.cast(false);
+            animator.animateAttack();
             currentAction = Action.Attack;
         }
     }
@@ -134,14 +150,7 @@ public class PlayerScript : MonoBehaviour
             currentAction = Action.Dodge;
         }
     }
-    public void OnHoldLight(InputAction.CallbackContext context)
-    {
-        Debug.Log("HoldCalled");
-        // locomotion.faceForward();
-        // animator.animateHold(context.started || context.performed);
-        // locomotion.camRotation = context.started || context.performed;
-        // holdLightFire.setFireEffect(!context.canceled);
-    }
+
     public void OnSwitchCam()
     {
         if (cam == thirdPersonCam)

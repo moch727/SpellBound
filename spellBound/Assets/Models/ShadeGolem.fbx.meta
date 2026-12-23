@@ -141,6 +141,13 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
+      - time: 0.32184803
+        functionName: StopTracking
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       transformMask: []
       maskType: 3
       maskSource: {instanceID: 0}
@@ -193,6 +200,13 @@ ModelImporter:
         messageOptions: 0
       - time: 0.881666
         functionName: ResetState
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.14956927
+        functionName: StopTracking
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

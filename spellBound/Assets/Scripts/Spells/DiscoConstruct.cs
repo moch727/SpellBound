@@ -48,7 +48,7 @@ public class DiscoConstruct : MonoBehaviour
             GameObject spellObject;
             spellObject = GameObject.Instantiate(projectile, transform.position, transform.rotation);
             spellObject.transform.position += transform.forward * 1f;
-            spellObject.GetComponent<SpellScript>().owner = gameObject;
+            spellObject.GetComponent<SpellScript>().SetOwner(gameObject);
 
             spellObject.GetComponent<SpellScript>().shoot();
 

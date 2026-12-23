@@ -12,9 +12,11 @@ public class PlayerCombatComponent : MonoBehaviour
     private PlayerScript playerScript;
     public EntityHealthScript healthManager;
 
+    [SerializeField] GameObject defaultProjectile;
     public GameObject[] spells;
-    [SerializeField] int numOfSpells = 1;
+    [SerializeField] int numOfSpells;
     public int index = 0;
+    private GameObject equippedSpell;
 
 
     [SerializeField] Transform attachPointL;
@@ -53,6 +55,7 @@ public class PlayerCombatComponent : MonoBehaviour
         playerScript = GetComponent<PlayerScript>();
         healthManager = GetComponent<EntityHealthScript>();
         LP = maxLP;
+        equippedSpell = spells[0];
     }
     void FixedUpdate()
     {
@@ -68,7 +71,7 @@ public class PlayerCombatComponent : MonoBehaviour
     }
     public GameObject currentSpell()
     {
-        return spells[index];
+        return equippedSpell;
     }
 
     public int currentIndex()
@@ -83,41 +86,38 @@ public class PlayerCombatComponent : MonoBehaviour
 
     public void addSpell(GameObject spell)
     {
-        spells[index + 1] = spell;
-        numOfSpells++;
+        if(numOfSpells < spells.Length)
+        {
+            spells[numOfSpells] = spell;
+            numOfSpells++;
+        }
+        else
+        {
+            //TODO: Do something if too many spells
+        }
+
     }
     public bool getSpellActive()
     {
-        spellActive = (spellObject != null);
+        spellActive = spellObject != null;
         return spellActive;
     }
+    public void cast(bool isDefault)
+    {
+        GameObject projectile;
+        if (isDefault) projectile = defaultProjectile;
+        else projectile = spells[index];
+        equippedSpell = projectile;
 
-    private void handleDeath()
-    {
-        // playerScript.currentAction = PlayerScript.Action.Dead;
-        playerScript.animator.animateDeath();
-    }
-
-    public void ResetStats()
-    {
-        healthManager.initialize();
-        LP = maxLP;
-        XP = 0;
-    }
-    public void cast()
-    {
-        if (healthManager.getHealth() >= spells[index].GetComponent<SpellScript>().lightcost)
+        if (healthManager.getHealth() >= projectile.GetComponent<SpellScript>().lightcost)
         {
-            GameObject projectile;
-            projectile = spells[index];
-
             if (playerScript.environmentLight != null && projectile.CompareTag("Projectile")) projectile = playerScript.environmentLight.replacedSpell;
             Transform pivot;
 
             switch (projectile.GetComponent<SpellScript>().spellType)
             {
                 case SpellScript.SpellType.LightDependant:
-                    if (lightNums > 0 && (spellObject == null || (spellObject != null && projectile.GetComponent<SpellScript>().spellName != spellObject.GetComponent<LightDependentSpellScript>().spell.spellName))) //To prevent spamming of spikes while one is active
+                    if (lightNums > 0 && (spellObject == null || (spellObject != null && projectile.GetComponent<SpellScript>().spellName != spellObject.GetComponent<SpellScript>().spellName))) //To prevent spamming of spikes while one is active
                     {
                         Transform[] lightTransforms = new Transform[lightNums];
                         int i = 0;
@@ -149,7 +149,7 @@ public class PlayerCombatComponent : MonoBehaviour
                     }
                     else spellObject = GameObject.Instantiate(projectile);
 
-                    spellObject.GetComponent<SpellScript>().owner = gameObject;
+                    spellObject.GetComponent<SpellScript>().SetOwner(gameObject);
                     spellObject.GetComponent<SpellScript>().damage *= atkMultiplier;
 
                     reduceLP(projectile);
@@ -158,6 +158,29 @@ public class PlayerCombatComponent : MonoBehaviour
             }
 
         }
+    }
+
+    public void attack()
+    {
+        if (spellObject != null && spellObject.GetComponent<SpellScript>() != null)
+        {
+            spellObject.GetComponent<SpellScript>().shoot();
+            if (spellObject.GetComponent<SphereCollider>() != null) spellObject.GetComponent<SphereCollider>().enabled = true;
+        }
+    }
+
+    private void handleDeath()
+    {
+        // playerScript.currentAction = PlayerScript.Action.Dead;
+        playerScript.animator.animateDeath();
+        playerScript.SetDeathCamSettings();
+    }
+
+    public void ResetStats()
+    {
+        healthManager.initialize();
+        LP = maxLP;
+        XP = 0;
     }
     public void reduceHealth(int damage)
     {
@@ -182,14 +205,6 @@ public class PlayerCombatComponent : MonoBehaviour
             // }
         }
 
-    }
-    public void attack()
-    {
-        if (spellObject != null && spellObject.GetComponent<SpellScript>() != null)
-        {
-            spellObject.GetComponent<SpellScript>().shoot();
-            if (spellObject.GetComponent<SphereCollider>() != null) spellObject.GetComponent<SphereCollider>().enabled = true;
-        }
     }
 
     public void addLight(GameObject o)
