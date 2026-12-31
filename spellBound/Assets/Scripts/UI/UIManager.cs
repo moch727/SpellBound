@@ -1,8 +1,11 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.Analytics;
+using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
@@ -20,18 +23,58 @@ public class UIManager : MonoBehaviour
 
     [Header("MagicSlots")]
     [SerializeField] MagicSlotUIManager magicSlotUIManager;
+    
     [SerializeField] GameObject interactText;
 
 
-    [Header("FurnaceScreen")]
-    [SerializeField] FurnaceScreenManager furnaceScreenManager;
-
+    [Header("Windows/Menus")]
+    [SerializeField, Tooltip("Ensure object names are properly set to enable comparison and searching")] IWindow[] windows;
+    private IWindow activeWindow = NullWindow.instance;
+    
     [Header("Death Screen")]
     [SerializeField] Canvas deathUI;
     [SerializeField] Button continueButton;
 
     [SerializeField] ScreenFXController screenFXController;
-    private void Awake()
+    [SerializeField] BlackFadeScript fade;
+    public class AbstractWindow : IWindow
+    {
+        protected Canvas panel;
+        private PlayerScript player;
+        private UIManager uiManager;
+
+        protected void Instantiate()
+        {
+            panel = GetComponent<Canvas>();
+            panel.enabled = false;
+        }
+        public override void Display(UIManager uiManager, PlayerScript player)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            panel.enabled = true;
+            this.player = player;
+            this.uiManager = uiManager;
+
+            player.setMenuState();
+            uiManager.DisplayMainUI(false);
+            uiManager.fade.transform.SetAsFirstSibling(); //Move it to very back
+            uiManager.fade.StartFade(0.25f); 
+        }
+
+        public override void Exit()
+        {
+            player.disableMenuState();
+            uiManager.DisplayMainUI(true);
+            uiManager.fade.StartFade(0f);
+            panel.enabled = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            uiManager.activeWindow = NullWindow.instance;
+        }
+    }
+
+
+
+    void Awake()
     {
         interactText.SetActive(false);
         deathUI.gameObject.SetActive(false);
@@ -47,9 +90,9 @@ public class UIManager : MonoBehaviour
     void LateUpdate()
     {
         UpdateStatBars();
-        magicSlotUIManager.UpdateSpellSlots(player.combat.currentIndex(), player.combat.spells);
+        magicSlotUIManager.UpdateSpellSlots(player.combat.currentIndex(), player.inventory); //player.combat.spells
 
-        if(player.interactable != null && player.currentAction != PlayerScript.Action.Interact)
+        if (player.interactable != null && player.currentAction != PlayerScript.Action.Interact)
         {
             interactText.SetActive(true);
         }
@@ -91,19 +134,26 @@ public class UIManager : MonoBehaviour
     {
         gameplayUI.enabled = enable;
     }
-    public void ShowFurnaceBox()
+    
+    //Is player in a state which windows can be opened?
+    private bool IsInterruptable()
     {
-        furnaceScreenManager.DisplayFurnacePanel(player.combat);
-        // Time.timeScale = 0;
-        Cursor.lockState = CursorLockMode.None;
+        return !(player.currentAction == PlayerScript.Action.Dead || player.currentAction == PlayerScript.Action.CutScene);
     }
-
-    public void ExitFurnaceBox()
+    public void DisplayWindow(Type t)
     {
-        // player.animator.animateTrigger("Resume");
-        player.disableMenuState();
-        Time.timeScale = 1;
-        Cursor.lockState = CursorLockMode.Locked;
+        //TODO Only death screen can override other windows
+        if (activeWindow.GetType().Equals(typeof(NullWindow)) && IsInterruptable())
+        {
+            IWindow targetWindow = Array.Find(windows, obj => obj.GetType().Equals(t));
+            targetWindow.Display(this, player);
+            activeWindow = targetWindow;
+        }
+    }
+    
+    public IWindow getActiveWindow()
+    {
+        return activeWindow;
     }
     void UpdateDeathScreen()
     {
@@ -118,4 +168,6 @@ public class UIManager : MonoBehaviour
         deathUI.gameObject.SetActive(false);
         gameplayUI.gameObject.SetActive(true);
     }
+
+
 }

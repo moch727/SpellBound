@@ -12,6 +12,6 @@ public class FurnaceScript : MonoBehaviour, IInteractable
     {
         if(!lightEffect.activeSelf) lightEffect.SetActive(false);
         player.setMenuState();
-        player.UIManager.ShowFurnaceBox();
+        player.uiManager.DisplayWindow(typeof(FurnaceScreenManager));
     }
 }

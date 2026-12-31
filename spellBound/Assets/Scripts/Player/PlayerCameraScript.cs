@@ -14,7 +14,8 @@ public class PlayerCameraScript : MonoBehaviour
     public void SetDeathCam(bool enabled)
     {
         inDeathAnim = enabled;
-        //GetComponent<Collider>().enabled = enabled;
+        GetComponent<SphereCollider>().enabled = enabled;
+        //Only turn on collider during death bc it causes too many problems
     }
 
     // Update is called once per frame

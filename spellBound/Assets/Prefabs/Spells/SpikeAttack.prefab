@@ -4876,7 +4876,7 @@ MonoBehaviour:
   animID: 0
   damage: 5
   lightcost: 0
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!1 &2446061883615996052
 GameObject:
@@ -9754,7 +9754,7 @@ MonoBehaviour:
   animID: 0
   damage: 5
   lightcost: 0
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!1 &2610351469460699016
 GameObject:
@@ -14632,7 +14632,7 @@ MonoBehaviour:
   animID: 0
   damage: 5
   lightcost: 0
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!1 &3621883607209289277
 GameObject:
@@ -24503,11 +24503,11 @@ MonoBehaviour:
   impactEffect: {fileID: 0}
   spellName: SpikeAttack
   spellType: 2
-  spellIcon: {fileID: -217944451, guid: 3f3fa54fdd2216b429972247cb899834, type: 3}
+  spellIcon: {fileID: 1775736511, guid: de9ed3910b23a754abeb38a1d9f65408, type: 3}
   animID: 3
   damage: 5
   lightcost: 10
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!54 &415357641028127265
 Rigidbody:
@@ -29412,7 +29412,7 @@ MonoBehaviour:
   animID: 0
   damage: 5
   lightcost: 0
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!1 &4608847245560654942
 GameObject:
@@ -44032,7 +44032,7 @@ MonoBehaviour:
   animID: 0
   damage: 5
   lightcost: 0
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!1 &7535518631270274476
 GameObject:

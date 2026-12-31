@@ -26,8 +26,8 @@ public class PlayerAnimator : MonoBehaviour
     }
     public void ResetAnimation()
     {
-        GetComponent<Animator>().Rebind();
-        GetComponent<Animator>().Update(0f);
+        animator.Rebind();
+        animator.Update(0f);
         setToNeutral();
     }
     public void setToNeutral()
@@ -80,7 +80,6 @@ public class PlayerAnimator : MonoBehaviour
     }
     public void DeathFadeIn()
     {
-//        script.UIManager.gameplayUI.gameObject.SetActive(false);
         screenFXController.FadeIn();
     }
 }

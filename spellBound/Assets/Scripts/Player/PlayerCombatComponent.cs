@@ -11,12 +11,11 @@ public class PlayerCombatComponent : MonoBehaviour
 {
     private PlayerScript playerScript;
     public EntityHealthScript healthManager;
+    private InventoryManager inventory;
 
     [SerializeField] GameObject defaultProjectile;
-    public GameObject[] spells;
-    [SerializeField] int numOfSpells;
     public int index = 0;
-    private GameObject equippedSpell;
+    private GameObject selectedSpell;
 
 
     [SerializeField] Transform attachPointL;
@@ -54,8 +53,8 @@ public class PlayerCombatComponent : MonoBehaviour
     {
         playerScript = GetComponent<PlayerScript>();
         healthManager = GetComponent<EntityHealthScript>();
+        inventory = GetComponent<InventoryManager>();
         LP = maxLP;
-        equippedSpell = spells[0];
     }
     void FixedUpdate()
     {
@@ -69,9 +68,10 @@ public class PlayerCombatComponent : MonoBehaviour
             incrementLights(); //Constantly check if any lights are removed
         }
     }
+    
     public GameObject currentSpell()
     {
-        return equippedSpell;
+        return selectedSpell;
     }
 
     public int currentIndex()
@@ -81,21 +81,7 @@ public class PlayerCombatComponent : MonoBehaviour
 
     public void spellChange(int index)
     {
-        if (index < numOfSpells) this.index = index;
-    }
-
-    public void addSpell(GameObject spell)
-    {
-        if(numOfSpells < spells.Length)
-        {
-            spells[numOfSpells] = spell;
-            numOfSpells++;
-        }
-        else
-        {
-            //TODO: Do something if too many spells
-        }
-
+        if (index < inventory.equippedSize()) this.index = index;
     }
     public bool getSpellActive()
     {
@@ -106,8 +92,9 @@ public class PlayerCombatComponent : MonoBehaviour
     {
         GameObject projectile;
         if (isDefault) projectile = defaultProjectile;
-        else projectile = spells[index];
-        equippedSpell = projectile;
+        else inventory.getSpell(index, out projectile); //spells[index]
+
+        selectedSpell = projectile;
 
         if (healthManager.getHealth() >= projectile.GetComponent<SpellScript>().lightcost)
         {

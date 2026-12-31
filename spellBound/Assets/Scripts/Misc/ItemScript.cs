@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public interface IInteractable
@@ -6,12 +7,13 @@ public interface IInteractable
 }
 public class ItemScript : MonoBehaviour, IInteractable
 {
+    [SerializeField] String itemName; //If it matters, substitute it (i.e key)
     public GameObject item;
 
     public void interact(PlayerScript player)
     {
         GetComponent<ParticleSystem>().Stop();
-        player.addSpell(item);
+        player.addItem(itemName, item);
         Destroy(gameObject);
     }
 }

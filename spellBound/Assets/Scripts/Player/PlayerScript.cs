@@ -1,13 +1,15 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
 using Unity.Cinemachine;
+using System;
 
 public class PlayerScript : MonoBehaviour
 {
     
     [HideInInspector] public PlayerCombatComponent combat;
     private PlayerLocomotionComponent locomotion;
-    [HideInInspector] public PlayerAnimator animator;
+    [HideInInspector] public PlayerAnimator animator {get; private set; }
+    [HideInInspector] public InventoryManager inventory { get; private set; }
 
    
     [HideInInspector] public GameObject cam;
@@ -30,7 +32,7 @@ public class PlayerScript : MonoBehaviour
 
     [SerializeField] HoldLightFire holdLightFire;
     //[HideInInspector]
-    public UIManager UIManager;
+    public UIManager uiManager;
     public GameObject interactable;
 
     public Transform checkPoint;
@@ -40,12 +42,22 @@ public class PlayerScript : MonoBehaviour
         combat = GetComponent<PlayerCombatComponent>();
         locomotion = GetComponent<PlayerLocomotionComponent>();
         animator = GetComponent<PlayerAnimator>();
+        inventory = GetComponent<InventoryManager>();
 
         firstPersonCam.SetActive(true);
         thirdPersonCam.GetComponent<Camera>().enabled = false;
         cam = firstPersonCam;
 
         if(lightBuffEffect != null) effect = GameObject.Instantiate(lightBuffEffect);
+    }
+    void Start()
+    {
+        //To add initial spells in inventory ui
+        // foreach (GameObject spell in combat.spells)
+        // {
+        //     if(spell != null) inventory.addItem(spell);
+        // }
+        //uiManager.UpdateEquipped();
     }
     void Update()
     {
@@ -85,13 +97,13 @@ public class PlayerScript : MonoBehaviour
         currentAction = Action.CutScene;
         animator.ResetAnimation();
         cam.SetActive(false);
-        UIManager.DisplayMainUI(false);
+        uiManager.DisplayMainUI(false);
     }
     public void disableCutSceneState()
     {
         currentAction = PlayerScript.Action.None;
         cam.SetActive(true);
-        UIManager.DisplayMainUI(true);
+        uiManager.DisplayMainUI(true);
     }
     public void ResetCam()
     {
@@ -168,9 +180,18 @@ public class PlayerScript : MonoBehaviour
             firstPersonCam.SetActive(false);
         }
     }
-    public void addSpell(GameObject spell) //Delegate to an inventory component later
+    public void OnInventory()
     {
-        combat.addSpell(spell);
+        if(uiManager.getActiveWindow().GetType().Equals(typeof(InventoryUIManager))) uiManager.getActiveWindow().Exit();
+        else uiManager.DisplayWindow(typeof(InventoryUIManager));
+    }
+    public void addItem(String itemName, GameObject spell) //Delegate to an inventory component later
+    {
+        if(itemName.Equals("Key")) inventory.addKey();
+        else
+        {
+            inventory.addItem(spell);
+        }
     }
     public void setMenuState()
     {

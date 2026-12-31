@@ -6,7 +6,7 @@ public class EnemyAnimator : MonoBehaviour
     private AIScript aiScript;
     private EnemyCombat enemyCombat;
     private Animator animator;
-    void Awake()
+    public virtual void Awake()
     {
         aiScript = GetComponent<AIScript>();
         enemyCombat = GetComponent<EnemyCombat>();
@@ -43,7 +43,7 @@ public class EnemyAnimator : MonoBehaviour
     }
 
     //Animation Events
-    public void ResetState()
+    public virtual void ResetState()
     {
         aiScript.canMove = true;
         aiScript.canRotate = true;
@@ -63,14 +63,14 @@ public class EnemyAnimator : MonoBehaviour
         aiScript.canRotate = false;
         //aiScript.canMove = false;
     }
-    public void PrepareAttack(GameObject o)
+    public virtual void PrepareAttack(AnimationEvent aEvent)
     {
         aiScript.canMove = false;
         //aiScript.canRotate = false;
         aiScript.agent.ResetPath();
-        if (o != null)
+        if (aEvent.objectReferenceParameter != null)
         {
-            enemyCombat.CreateSpell(o);
+            enemyCombat.CreateSpell((GameObject) aEvent.objectReferenceParameter);
         }
     }
     public void Fire()

@@ -36,7 +36,7 @@ public class EnemyCombat : MonoBehaviour
         enemyAnimator = GetComponent<EnemyAnimator>();
 
         //Sort attacklist by attack range
-        Array.Sort(attackList, (attack1, attack2) => attack1.attackRange - attack2.attackRange);
+        //Array.Sort(attackList, (attack1, attack2) => attack1.attackRange - attack2.attackRange);
         maxAttackRange = attackList[attackList.Length - 1].attackRange;
 //        GetComponent<BehaviorGraphAgent>().SetVariableValue("AttackDistance", (int) maxAttackRange);
     }
@@ -101,6 +101,7 @@ public class EnemyCombat : MonoBehaviour
 
     public void SetAttackDamageBox(bool enable)
     {
+        Debug.Log(currentAttack);
         currentAttack.meleeDamageBox.setDamageBox(enable);
     }
     public GameObject getSpell()

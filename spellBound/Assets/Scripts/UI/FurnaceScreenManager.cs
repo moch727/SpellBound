@@ -4,11 +4,9 @@ using TMPro;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 
-public class FurnaceScreenManager : MonoBehaviour
+public class FurnaceScreenManager : UIManager.AbstractWindow
 {
-    private Canvas canvas;
     private PlayerCombatComponent playerCombat;
-    [SerializeField] UIManager uIManager;
 
     [Header("Windows")]
     [SerializeField] GameObject optionBox;
@@ -23,15 +21,14 @@ public class FurnaceScreenManager : MonoBehaviour
 
     void Awake()
     {
-        canvas = GetComponent<Canvas>();
-        canvas.enabled = false;
+        base.Instantiate();
         levelUpBox.SetActive(false);
     }
 
-    public void DisplayFurnacePanel(PlayerCombatComponent playerCombat)
+    public override void Display(UIManager uiManager, PlayerScript player)
     {
-        this.playerCombat = playerCombat;
-        canvas.enabled = true;
+        base.Display(uiManager, player);
+        playerCombat = player.combat;
         optionBox.SetActive(true);
         panelStack.Push(optionBox);
     }
@@ -49,8 +46,7 @@ public class FurnaceScreenManager : MonoBehaviour
         panelStack.Pop().SetActive(false);
         if(panelStack.Count <= 0)
         {
-            canvas.enabled = false;
-            uIManager.ExitFurnaceBox();
+            Exit();
         }
         else
         {

@@ -83,7 +83,7 @@ public class AIScript : MonoBehaviour
 
         healthUI.bar.gameObject.SetActive(false);
 
-        targetSize = mud.transform.localScale.x;
+        if(mud != null) targetSize = mud.transform.localScale.x;
     }
 
     private void Update()
