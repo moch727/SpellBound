@@ -1,4 +1,5 @@
 using Unity.Behavior;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyAnimator : MonoBehaviour
@@ -6,12 +7,14 @@ public class EnemyAnimator : MonoBehaviour
     private AIScript aiScript;
     private EnemyCombat enemyCombat;
     private Animator animator;
+    [SerializeField] GameObject attachPointEffect;
     public virtual void Awake()
     {
         aiScript = GetComponent<AIScript>();
         enemyCombat = GetComponent<EnemyCombat>();
         animator = GetComponent<Animator>();        
     }
+
 
     public void animateSpawn()
     {
@@ -67,10 +70,17 @@ public class EnemyAnimator : MonoBehaviour
     {
         aiScript.canMove = false;
         //aiScript.canRotate = false;
+
         aiScript.agent.ResetPath();
         if (aEvent.objectReferenceParameter != null)
         {
             enemyCombat.CreateSpell((GameObject) aEvent.objectReferenceParameter);
+            if(attachPointEffect != null)
+            {
+                ParticleSystem comp = GameObject.Instantiate(attachPointEffect, enemyCombat.getAttachPoint()).GetComponent<ParticleSystem>();
+                ParticleSystem.MainModule mod = comp.main;
+                mod.startLifetime = aEvent.animatorClipInfo.clip.averageDuration;            
+            }
         }
     }
     public void Fire()

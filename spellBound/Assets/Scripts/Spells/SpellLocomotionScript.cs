@@ -33,7 +33,7 @@ public class SpellLocomotionScript : MonoBehaviour, ISpellBehaviour
             main = particle.main;
 
             particle.Stop();
-            main.duration = maxRange / velocity;
+            // main.duration = maxRange / velocity;
             main.startLifetime = maxRange / velocity;
             if(particle.GetComponentInChildren<ParticleSystem>() != null)
             {

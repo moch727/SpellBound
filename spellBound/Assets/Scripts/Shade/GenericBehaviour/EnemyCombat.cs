@@ -40,6 +40,10 @@ public class EnemyCombat : MonoBehaviour
         maxAttackRange = attackList[attackList.Length - 1].attackRange;
 //        GetComponent<BehaviorGraphAgent>().SetVariableValue("AttackDistance", (int) maxAttackRange);
     }
+    public Transform getAttachPoint()
+    {
+        return attachPoint;
+    }
     public float getCombatWalkSpeed()
     {
         return combatWalkSpeed;

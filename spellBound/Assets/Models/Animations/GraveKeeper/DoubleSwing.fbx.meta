@@ -360,7 +360,7 @@ ModelImporter:
   humanDescription:
     serializedVersion: 3
     human:
-    - boneName: GravekeeperRig
+    - boneName: spine
       humanName: Hips
       limit:
         min: {x: 0, y: 0, z: 0}

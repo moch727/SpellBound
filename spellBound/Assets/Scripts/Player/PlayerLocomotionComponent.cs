@@ -10,6 +10,7 @@ public class PlayerLocomotionComponent : MonoBehaviour
 
     [SerializeField] private float velocity = 4f;
     [SerializeField] private float acceleration = 7f;
+    [SerializeField] private float dodgeMagnitude;
 
     [SerializeField] float maxSlopeAngle;
     private RaycastHit hit;
@@ -70,9 +71,8 @@ public class PlayerLocomotionComponent : MonoBehaviour
 
     public void Dodge()
     {
-        float magnitude = 4f;
         if (OnSlope()) rb.useGravity = true;
-        rb.AddForce(rb.linearVelocity.normalized * magnitude, ForceMode.Impulse);
+        rb.AddForce(rb.linearVelocity.normalized * dodgeMagnitude, ForceMode.Impulse);
     }
     public void rotate()
     {

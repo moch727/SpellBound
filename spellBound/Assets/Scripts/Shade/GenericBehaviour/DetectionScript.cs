@@ -30,7 +30,7 @@ public class DetectionScript : MonoBehaviour
     }
     private void Update()
     {
-
+        // if(target != null) Debug.Log(Vector3.Distance(target.transform.position, transform.position));
         isVisible = target != null ? canBeSeen() && inLineOfSight() : false;
         // if (target != null)
         // {

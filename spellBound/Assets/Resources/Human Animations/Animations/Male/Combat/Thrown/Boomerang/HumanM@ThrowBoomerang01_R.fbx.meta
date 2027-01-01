@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: bbb2c7d1357a4a6479d0fa7e5e4fae30
+AssetOrigin:
+  serializedVersion: 1
+  productId: 345572
+  packageName: Human Throwing Animations FREE
+  packageVersion: 1.0
+  assetPath: Assets/Resources/Human Animations/Animations/Male/Combat/Thrown/Boomerang/HumanM@ThrowBoomerang01_R.fbx
+  uploadId: 825318
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -42,7 +49,7 @@ ModelImporter:
       cycleOffset: 0
       loop: 0
       hasAdditiveReferencePose: 0
-      loopTime: 0
+      loopTime: 1
       loopBlend: 0
       loopBlendOrientation: 1
       loopBlendPositionY: 1
@@ -951,8 +958,7 @@ ModelImporter:
     hasTranslationDoF: 0
     hasExtraRoot: 0
     skeletonHasParents: 1
-  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 2faa610713d3b3c439473daa55e8c60a,
-    type: 3}
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 3
   humanoidOversampling: 1
@@ -964,10 +970,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 345572
-  packageName: Human Throwing Animations FREE
-  packageVersion: 1.0
-  assetPath: Assets/Resources/Human Animations/Animations/Male/Combat/Thrown/Boomerang/HumanM@ThrowBoomerang01_R.fbx
-  uploadId: 825318
