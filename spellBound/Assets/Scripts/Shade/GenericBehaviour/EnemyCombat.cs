@@ -8,6 +8,13 @@ public class EnemyCombat : MonoBehaviour
     private EnemyAnimator enemyAnimator;
 
     [System.Serializable]
+    public class Data
+    {
+        public string attackName;
+        public int animID;
+    }
+
+    [System.Serializable]
     public class AttackData
     {
         public string attackName;
@@ -17,6 +24,15 @@ public class EnemyCombat : MonoBehaviour
 
         public MeleeHitbox meleeDamageBox;
     }
+
+    [System.Serializable]
+    public class SpellAttackData : Data
+    {
+        public GameObject attachPoint;
+    }
+    [SerializeField] SpellAttackData[] test2;
+
+
 
     [SerializeField] AttackData[] attackList;
     //[HideInInspector] 

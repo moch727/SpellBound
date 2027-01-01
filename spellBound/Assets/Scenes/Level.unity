@@ -13355,6 +13355,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63a6af409650494abf2551465b15b91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  test1: []
+  test2: []
   attackList:
   - attackName: QuickSwipe
     animID: 0
@@ -22036,6 +22038,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63a6af409650494abf2551465b15b91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  test1: []
+  test2:
+  - attackName: AnAttack
+    animID: 1
+    attachPoint: {fileID: 0}
   attackList:
   - attackName: Slash1
     animID: 0
