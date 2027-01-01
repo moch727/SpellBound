@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices;
 using Unity.Behavior;
 using UnityEngine;
 
@@ -7,36 +8,36 @@ public class EnemyCombat : MonoBehaviour
     private AIScript aiScript;
     private EnemyAnimator enemyAnimator;
 
-    [System.Serializable]
     public class Data
     {
         public string attackName;
         public int animID;
+        public int attackRange;
+
+        public override string ToString()
+        {
+            return attackName;
+        }
     }
 
     [System.Serializable]
-    public class AttackData
+    public class AttackData : Data
     {
-        public string attackName;
-        public int animID;
-        public int attackRange;
         public int attackDamage;
 
         public MeleeHitbox meleeDamageBox;
     }
-
     [System.Serializable]
     public class SpellAttackData : Data
     {
         public GameObject attachPoint;
     }
-    [SerializeField] SpellAttackData[] test2;
-
-
 
     [SerializeField] AttackData[] attackList;
+    [SerializeField] SpellAttackData[] spellAttackList;
     //[HideInInspector] 
     private AttackData currentAttack = null;
+    private AttackSelection atkSelection;
 
     //For ranged enemies
     [HideInInspector] public GameObject spellObject;
@@ -78,50 +79,31 @@ public class EnemyCombat : MonoBehaviour
     }
     public AttackData selectAttack(float distanceToTarget, AIScript.AIBehaviour type)
     {
-        int validAttack = 0;
-        int shortestAttack = 0;
-
         if (attackList.Length == 1) currentAttack = attackList[0];
         else
         {
-            while (validAttack < attackList.Length) //check each attack, find the longest one thats less than distance to target
+            switch(type)
             {
-                if (attackList[validAttack].attackRange > distanceToTarget) break;
-                validAttack++;
+                case AIScript.AIBehaviour.Balanced:
+                    currentAttack = AttackSelection.SelectUpToLongest(distanceToTarget, attackList);
+                    break;
+                case AIScript.AIBehaviour.Ranged:
+                    currentAttack = AttackSelection.SelectByMeleeAndRanged(distanceToTarget, attackList);
+                    break;
+                case AIScript.AIBehaviour.Boss:
+                    currentAttack = AttackSelection.selectByClosest(distanceToTarget, attackList);
+                    break;
+                default:
+                    currentAttack = null;
+                    break;
             }
-
-
-            if (type == AIScript.AIBehaviour.Ranged) //If distance to target is higher than "melee range" ignore them
-            {
-                if(distanceToTarget >= 4f)
-                {
-                    while (attackList[shortestAttack].attackRange <= 4f)
-                    {
-                        shortestAttack++;
-                    }
-                }
-                else
-                {
-                    validAttack = 0;
-                    while(attackList[validAttack].attackRange <= 4f)
-                    {
-                        validAttack++;
-                    }
-                }
-
-            }
-            else if(type == AIScript.AIBehaviour.Boss)
-            {
-                //Do attacks based off closest range to the current distance
-            }
-            currentAttack = attackList[UnityEngine.Random.Range(shortestAttack, validAttack)]; //select ones from the shortest to the longest
+            Debug.Log(currentAttack);
         }
         return currentAttack;
     }
 
     public void SetAttackDamageBox(bool enable)
     {
-        Debug.Log(currentAttack);
         currentAttack.meleeDamageBox.setDamageBox(enable);
     }
     public GameObject getSpell()

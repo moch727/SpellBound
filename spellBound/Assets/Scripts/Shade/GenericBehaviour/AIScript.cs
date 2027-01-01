@@ -26,7 +26,6 @@ public class AIScript : MonoBehaviour
     public enum AIBehaviour
     {
         Balanced,
-        Melee,
         Ranged,
         Boss
     }

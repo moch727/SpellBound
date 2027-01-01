@@ -13355,8 +13355,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63a6af409650494abf2551465b15b91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  test1: []
-  test2: []
   attackList:
   - attackName: QuickSwipe
     animID: 0
@@ -13378,6 +13376,7 @@ MonoBehaviour:
     attackRange: 10
     attackDamage: 0
     meleeDamageBox: {fileID: 0}
+  spellAttackList: []
   spellObject: {fileID: 0}
   attachPoint: {fileID: 987906219}
   baseXP: 100
@@ -22038,11 +22037,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63a6af409650494abf2551465b15b91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  test1: []
-  test2:
-  - attackName: AnAttack
-    animID: 1
-    attachPoint: {fileID: 0}
   attackList:
   - attackName: Slash1
     animID: 0
@@ -22061,7 +22055,7 @@ MonoBehaviour:
     meleeDamageBox: {fileID: 1831665892}
   - attackName: TripleShot
     animID: 3
-    attackRange: 4
+    attackRange: 6
     attackDamage: 0
     meleeDamageBox: {fileID: 0}
   - attackName: MudShot
@@ -22069,6 +22063,7 @@ MonoBehaviour:
     attackRange: 8
     attackDamage: 0
     meleeDamageBox: {fileID: 0}
+  spellAttackList: []
   spellObject: {fileID: 0}
   attachPoint: {fileID: 85904673}
   baseXP: 0
@@ -22087,7 +22082,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: GraveKeeper
   detection: {fileID: 302990937}
-  type: 2
+  type: 1
   waypoints: []
   agent: {fileID: 0}
   patrolWalkSpeed: 1
@@ -43994,7 +43989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5598244895961723187, guid: 81896a7329f0ac948a2ab4424184143b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.35
+      value: 3.45
       objectReference: {fileID: 0}
     - target: {fileID: 5598244895961723187, guid: 81896a7329f0ac948a2ab4424184143b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -76349,8 +76344,12 @@ PrefabInstance:
       value: Checkpoint (5)
       objectReference: {fileID: 0}
     - target: {fileID: 5825894074723120531, guid: 3f0417303d904184f99e785beb276046, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 5825894074723120531, guid: 3f0417303d904184f99e785beb276046, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 42.55
+      value: 44.59
       objectReference: {fileID: 0}
     - target: {fileID: 5825894074723120531, guid: 3f0417303d904184f99e785beb276046, type: 3}
       propertyPath: m_LocalPosition.y
@@ -78050,7 +78049,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5406068077242984622, guid: 33bfdeea9f73b584bac2aa36e3bb378e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5406068077242984622, guid: 33bfdeea9f73b584bac2aa36e3bb378e, type: 3}
       propertyPath: m_TagString
@@ -79232,7 +79231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3579354949988506813, guid: ac00b57775732634f9e389989d18d8f9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5293446495505414801, guid: ac00b57775732634f9e389989d18d8f9, type: 3}
       propertyPath: m_TagString
