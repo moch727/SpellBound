@@ -11,7 +11,7 @@ public class EntityHealthScript : MonoBehaviour
     void Awake()
     {
         initialize();
-        defense = INITIALDEFENSE;
+        defense = Mathf.Clamp(INITIALDEFENSE, 0, 1);
     }
 
     public void initialize()

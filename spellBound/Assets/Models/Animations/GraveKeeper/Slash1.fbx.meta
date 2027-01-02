@@ -88,7 +88,14 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.5302612
+      - time: 0.26045185
+        functionName: ChainAttack
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 1
+        messageOptions: 0
+      - time: 0.5996254
         functionName: ResetState
         data: 
         objectReferenceParameter: {instanceID: 0}

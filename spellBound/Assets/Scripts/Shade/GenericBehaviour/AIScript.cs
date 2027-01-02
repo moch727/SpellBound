@@ -129,7 +129,7 @@ public class AIScript : MonoBehaviour
 
                 if (distanceToTarget > enemyCombat.getMaxAttackRange() + 0.1f && state == AIState.None) //If distance is too far for ai to attack at all
                 {
-                    enemyCombat.setCurrentAttack(null);
+                    enemyCombat.SetCurrentAttack(null);
                 }
                 else if (enemyCombat.getCurrentAttack() == null)
                 {
@@ -143,7 +143,6 @@ public class AIScript : MonoBehaviour
                 }
                 else
                 {
-                    // Debug.Log("attack");
                     enemyAnimator.animateAttack();
                     state = AIState.Attack;
                     // if (state == AIState.None) //verify if center of ai is blocked by obstacle? also check if ai is facing player
@@ -182,6 +181,20 @@ public class AIScript : MonoBehaviour
     public EntityHealthScript getHealthManager()
     {
         return healthManager;
+    }
+
+    public void ChainAttack(int animID)
+    {
+        if(Vector3.Distance(gameObject.transform.position, target.transform.position) <= enemyCombat.getCurrentAttack().attackRange)
+        {
+            Debug.Log("chain");
+            //enemyAnimator.ResetState();
+            canRotate = true;
+            agent.stoppingDistance = enemyCombat.SetCurrentAttack(animID).attackRange;
+            enemyAnimator.animateAttack();
+            state = AIState.Attack;
+
+        }
     }
 
     public void selectAttack()

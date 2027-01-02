@@ -69,9 +69,14 @@ public class EnemyCombat : MonoBehaviour
     {
         return maxAttackRange;
     }
-    public void setCurrentAttack(AttackData ad)
+    public void SetCurrentAttack(AttackData ad)
     {
         currentAttack = ad;
+    }
+    public Data SetCurrentAttack(int pAnimID)
+    {
+        currentAttack = attackList[pAnimID];
+        return currentAttack;
     }
     public AttackData getCurrentAttack()
     {

@@ -54,8 +54,12 @@ public class EnemyAnimator : MonoBehaviour
         aiScript.state = AIScript.AIState.None;
         animator.ResetTrigger("Attack");
         // if (attachPoint != null) attachPoint.rotation = Quaternion.identity;
-        enemyCombat.setCurrentAttack(null);
+        enemyCombat.SetCurrentAttack(null);
         aiScript.agent.enabled = true;
+    }
+    public void ChainAttack(int animID)
+    {
+        aiScript.ChainAttack(animID);
     }
     public void StartMoving()
     {
