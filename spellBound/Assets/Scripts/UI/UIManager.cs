@@ -1,8 +1,11 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.Analytics;
+using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
@@ -18,50 +21,78 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] Slider[] rings;
 
+    [Header("MagicSlots")]
     [SerializeField] MagicSlotUIManager magicSlotUIManager;
-    [SerializeField] Image spellIcon;
-
+    
     [SerializeField] GameObject interactText;
 
 
-    [SerializeField] Canvas furnaceScreen;
-
-    [SerializeField] GameObject optionBox;
-    [SerializeField] GameObject levelUpBox;
-
-    [Header("Level UI")]
-    [SerializeField] Button levelUP;
-    [SerializeField] TextMeshProUGUI XPText;
-    [SerializeField] TextMeshProUGUI recoverPercentText;
-    [SerializeField] GameObject levelUpEffect;
-    public int availablePoints;
-
+    [Header("Windows/Menus")]
+    [SerializeField, Tooltip("Ensure object names are properly set to enable comparison and searching")] IWindow[] windows;
+    private IWindow activeWindow = NullWindow.instance;
+    
     [Header("Death Screen")]
     [SerializeField] Canvas deathUI;
     [SerializeField] Button continueButton;
 
     [SerializeField] ScreenFXController screenFXController;
-    private Stack<GameObject> panelStack = new Stack<GameObject>();
-    private void Awake()
+    [SerializeField] BlackFadeScript fade;
+    public class AbstractWindow : IWindow
+    {
+        protected Canvas panel;
+        private PlayerScript player;
+        private UIManager uiManager;
+
+        protected void Instantiate()
+        {
+            panel = GetComponent<Canvas>();
+            panel.enabled = false;
+        }
+        public override void Display(UIManager uiManager, PlayerScript player)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            panel.enabled = true;
+            this.player = player;
+            this.uiManager = uiManager;
+
+            player.setMenuState();
+            uiManager.DisplayMainUI(false);
+            uiManager.fade.transform.SetAsFirstSibling(); //Move it to very back
+            uiManager.fade.StartFade(0.25f); 
+        }
+
+        public override void Exit()
+        {
+            player.disableMenuState();
+            uiManager.DisplayMainUI(true);
+            uiManager.fade.StartFade(0f);
+            panel.enabled = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            uiManager.activeWindow = NullWindow.instance;
+        }
+    }
+
+
+
+    void Awake()
     {
         interactText.SetActive(false);
-        furnaceScreen.gameObject.SetActive(false);
         deathUI.gameObject.SetActive(false);
-        levelUpBox.SetActive(false);
 
-        healthBar.GetComponent<RectTransform>().sizeDelta = new Vector2(10 * player.combat.maxHealth, healthBar.GetComponent<RectTransform>().sizeDelta.y);
+        healthBar.GetComponent<RectTransform>().sizeDelta = new Vector2(10 * player.combat.healthManager.getMAXHealth(), healthBar.GetComponent<RectTransform>().sizeDelta.y);
         LPBar.GetComponent<RectTransform>().sizeDelta = new Vector2(15 * player.combat.maxLP, LPBar.GetComponent<RectTransform>().sizeDelta.y);
 
-
-        //lpBar.setMaxValue(player.combat.maxLP);
-        //extraLPBar.setMaxValue(player.combat.maxLP);
+        foreach(Slider s in rings)
+        {
+            s.value = 0f;
+        }
     }
     void LateUpdate()
     {
         UpdateStatBars();
-        magicSlotUIManager.UpdateSpellSlots(player.combat.currentIndex(), player.combat.spells);
+        magicSlotUIManager.UpdateSpellSlots(player.combat.currentIndex(), player.inventory); //player.combat.spells
 
-        if(player.interactable != null && player.currentAction != PlayerScript.Action.Interact)
+        if (player.interactable != null && player.currentAction != PlayerScript.Action.Interact)
         {
             interactText.SetActive(true);
         }
@@ -69,8 +100,6 @@ public class UIManager : MonoBehaviour
         {
             interactText.SetActive(false);
         }
-
-        if(levelUpBox.activeSelf) UpdateLevelScreen(); 
 
         if(player.currentAction == PlayerScript.Action.Dead && screenFXController.state == ScreenFXController.ScreenState.Black)
         {
@@ -81,76 +110,51 @@ public class UIManager : MonoBehaviour
 
     void UpdateStatBars()
     {
-        healthBar.GetComponent<RectTransform>().sizeDelta = new Vector2(10 * player.combat.maxHealth, healthBar.GetComponent<RectTransform>().sizeDelta.y);
+        healthBar.GetComponent<RectTransform>().sizeDelta = new Vector2(10 * player.combat.healthManager.getMAXHealth(), healthBar.GetComponent<RectTransform>().sizeDelta.y);
         LPBar.GetComponent<RectTransform>().sizeDelta = new Vector2(15 * player.combat.maxLP, LPBar.GetComponent<RectTransform>().sizeDelta.y);
 
-        healthBar.value = Mathf.MoveTowards(healthBar.value, (float)player.combat.health / (float)player.combat.maxHealth, 2f * Time.deltaTime);
+        healthBar.value = Mathf.MoveTowards(healthBar.value, player.combat.healthManager.getHealthPercent(), 2f * Time.deltaTime);
         LPBar.value = Mathf.MoveTowards(LPBar.value, (float)player.combat.LP / (float)player.combat.maxLP, 2f * Time.deltaTime);
 
         xpCOllected.text = ((int)player.combat.XP).ToString();
 
-        for (int i = 0; i < rings.Length; i++)
+        int i = 0;
+        foreach(GroundLight l in player.combat.lights)
         {
-            if (player.combat.lights[i] == null) rings[i].value = 0;
+            if (l == null) rings[i].value = 0;
             else
             {
-                rings[i].value = player.combat.lights[i].fadePercent;
+                rings[i].value = l.fadePercent;
             }
+            i++;
         }
     }
 
-    void UpdateSpellSlots()
+    public void DisplayMainUI(bool enable)
     {
-        spellIcon.sprite = player.combat.currentSpell().GetComponent<SpellScript>().spellIcon;
+        gameplayUI.enabled = enable;
     }
-
-    public void ShowFurnaceBox()
+    
+    //Is player in a state which windows can be opened?
+    private bool IsInterruptable()
     {
-        furnaceScreen.gameObject.SetActive(true);
-        optionBox.SetActive(true);
-        panelStack.Push(optionBox);
-
-        //Time.timeScale = 0;
-        Cursor.lockState = CursorLockMode.None;
+        return !(player.currentAction == PlayerScript.Action.Dead || player.currentAction == PlayerScript.Action.CutScene);
     }
-    public void ExitBox()
+    public void DisplayWindow(Type t)
     {
-        panelStack.Pop().SetActive(false);
-        if(panelStack.Count <= 0)
+        //TODO Only death screen can override other windows
+        if (activeWindow.GetType().Equals(typeof(NullWindow)) && IsInterruptable())
         {
-            furnaceScreen.gameObject.SetActive(false);
-            player.animator.animateTrigger("Resume");
-
-            Time.timeScale = 1;
-            Cursor.lockState = CursorLockMode.Locked;
-        }
-        else
-        {
-            panelStack.Peek().SetActive(true);
+            IWindow targetWindow = Array.Find(windows, obj => obj.GetType().Equals(t));
+            targetWindow.Display(this, player);
+            activeWindow = targetWindow;
         }
     }
-
-    public void InitiateLevelScreen()
+    
+    public IWindow getActiveWindow()
     {
-        optionBox.SetActive(false);
-        levelUpBox.SetActive(true);
-        panelStack.Push(levelUpBox);
-
-        //availablePoints = player.combat.XP;
+        return activeWindow;
     }
-    void UpdateLevelScreen()
-    {
-        levelUP.interactable = (player.combat.XP >= player.combat.requiredXP);
-        XPText.text = ((int)player.combat.XP).ToString() + "/" + ((int)player.combat.requiredXP).ToString();
-        recoverPercentText.text = player.combat.level.ToString();
-
-    }
-    public void LevelUP()
-    {
-        player.combat.LevelUP();
-        GameObject.Instantiate(levelUpEffect, player.transform.position, Quaternion.identity);
-    }
-
     void UpdateDeathScreen()
     {
         Cursor.lockState = CursorLockMode.None;
@@ -164,8 +168,6 @@ public class UIManager : MonoBehaviour
         deathUI.gameObject.SetActive(false);
         gameplayUI.gameObject.SetActive(true);
     }
-    //public bool HasMaxPoints()
-    //{
-    //    return availablePoints == player.combat.XP;
-    //}
+
+
 }

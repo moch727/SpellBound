@@ -39,7 +39,7 @@ public class FireBarrageScript : MonoBehaviour
         transform.Rotate(Vector3.up * 180f);
 
         StartCoroutine(FireProjectile());
-        StartCoroutine(Duration());
+        StartCoroutine(SpellTerminate());
     }
     IEnumerator FireProjectile()
     {
@@ -52,14 +52,14 @@ public class FireBarrageScript : MonoBehaviour
 
             spellObject = GameObject.Instantiate(projectile, randomPosition, transform.rotation);
             spellObject.transform.position += transform.forward * 1f;
-            spellObject.GetComponent<SpellScript>().owner = gameObject;
+            spellObject.GetComponent<SpellScript>().SetOwner(gameObject);
 
             spellObject.GetComponent<SpellScript>().shoot();
             yield return new WaitForSeconds(FIREINTERVAL);
         }
 
     }
-    IEnumerator Duration()
+    IEnumerator SpellTerminate()
     {
         yield return new WaitForSeconds(DURATION); //Give time for all the projectiles to complete their fire
         enableFire = false;

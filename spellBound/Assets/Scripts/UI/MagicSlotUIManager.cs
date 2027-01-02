@@ -10,26 +10,58 @@ public class MagicSlotUIManager : MonoBehaviour
 
     [SerializeField] Sprite defaultSlot;
     [SerializeField] Sprite selectedSlot;
-    public void UpdateSpellSlots(int current, GameObject[] spells)
+    public void UpdateSpellSlots(int current, InventoryManager inventory) //GameObject[] spells
     {
-        currentSpell.sprite = spells[current].GetComponent<SpellScript>().spellIcon;
-        for (int i = 0; i < spellList.Length; i++)
+        for (int i = 0; i < inventory.getSpellCap(); i++)
         {
-            spellList[i].sprite = spells[i].GetComponent<SpellScript>().spellIcon;
-            Color transparency = Color.white;
-            if (i == current)
+            inventory.getSpell(i, out GameObject spell);
+            if (spell != null)
             {
-                slotList[i].sprite = selectedSlot;
-                transparency.a = 1f;
+                spellList[i].sprite = spell.GetComponent<SpellScript>().spellIcon;
+                Color transparency = Color.white;
+                if (i == current)
+                {
+                    currentSpell.sprite = spellList[i].sprite;
+                    slotList[i].sprite = selectedSlot;
+                    transparency.a = 1f;
+                }
+                else
+                {
+                    slotList[i].sprite = defaultSlot;
+                    transparency.a = 0.2f;
+                }
+
+                spellList[i].color = transparency;
             }
             else
             {
-                slotList[i].sprite = defaultSlot;
-                transparency.a = 0.2f;
+                spellList[i].sprite = null;
             }
-
-            spellList[i].color = transparency;
         }
+        //currentSpell.sprite = spells[current].GetComponent<SpellScript>().spellIcon;
+        // for (int i = 0; i < spells.Length; i++)
+        // {
+        //     if(spells[i] != null)
+        //     {
+        //         spellList[i].sprite = spells[i].GetComponent<SpellScript>().spellIcon;
+        //         Color transparency = Color.white;
+        //         if (i == current)
+        //         {
+        //             slotList[i].sprite = selectedSlot;
+        //             transparency.a = 1f;
+        //         }
+        //         else
+        //         {
+        //             slotList[i].sprite = defaultSlot;
+        //             transparency.a = 0.2f;
+        //         }
 
+        //         spellList[i].color = transparency;
+        //     }
+        //     else
+        //     {
+        //         spellList[i].sprite = null;
+        //     }
+        // }
     }
 }

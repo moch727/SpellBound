@@ -84,7 +84,7 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.10738251
+      - time: 0.2552306
         functionName: PrepareAttack
         data: 
         objectReferenceParameter: {instanceID: 0}
@@ -94,19 +94,26 @@ ModelImporter:
       - time: 0.27842796
         functionName: EnableDamagebox
         data: 
-        objectReferenceParameter: {instanceID: 0}
+        objectReferenceParameter: {fileID: 1367619002952535313, guid: 664c64bbb000f5e428ca3b8f7e0ea923, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.49798778
+      - time: 0.45748144
         functionName: DisableDamagebox
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.91011065
+      - time: 0.83314866
         functionName: ResetState
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.32498038
+        functionName: StopTracking
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

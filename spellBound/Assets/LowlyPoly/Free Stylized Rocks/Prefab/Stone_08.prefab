@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5029472053843115643}
   - component: {fileID: 8242605168682447326}
   - component: {fileID: 6163012207611036948}
-  - component: {fileID: 4775785186680887698}
+  - component: {fileID: 8104504146641680930}
   m_Layer: 0
   m_Name: Stone_08
   m_TagString: Terrain
@@ -65,7 +65,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 963798294112862009, guid: b298c52153bc50a4388f76037a51af7c, type: 3}
+  - {fileID: 2100000, guid: 5cd68d92174ff1d45b60c481bb1b877d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -87,8 +87,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4775785186680887698
-BoxCollider:
+--- !u!64 &8104504146641680930
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -105,6 +105,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.9951432, y: 1.0396584, z: 0.85733724}
-  m_Center: {x: -0.014865637, y: 0.5198292, z: 0.062071666}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1567872086966397229, guid: b298c52153bc50a4388f76037a51af7c, type: 3}

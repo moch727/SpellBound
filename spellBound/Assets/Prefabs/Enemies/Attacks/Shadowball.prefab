@@ -9767,7 +9767,7 @@ MonoBehaviour:
   animID: 0
   damage: 5
   lightcost: 5
-  lightPrefab: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
   owner: {fileID: 0}
 --- !u!114 &2244640825734275403
 MonoBehaviour:
@@ -19566,7 +19566,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 5.0814984e-38}
+  m_BoundingSphereOverride: {x: 0, y: 1.5160619e+30, z: 7.08e-43, w: 3.74e-43}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0

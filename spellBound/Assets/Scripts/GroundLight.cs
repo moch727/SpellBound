@@ -5,9 +5,7 @@ using UnityEngine;
 
 public class GroundLight : MonoBehaviour
 {
-    [SerializeField] int maxlightlvl;
     [SerializeField] float duration;
-    [SerializeField] float fadeTime;
     public float fadeSpeed;
     private float timeElapsed;
     [HideInInspector]
@@ -52,6 +50,12 @@ public class GroundLight : MonoBehaviour
             sCollider.radius = 0f;
             Destroy(gameObject);
         }
+    }
+
+    public void clear()  //For removing light
+    {
+        fadeSpeed = 50f;
+        GetComponent<SphereCollider>().radius = 0f;
     }
 
     private void OnCollisionEnter(Collision collision)

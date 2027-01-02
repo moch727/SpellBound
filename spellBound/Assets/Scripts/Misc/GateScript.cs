@@ -1,24 +1,27 @@
+using System;
+using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 public class GateScript : MonoBehaviour
 {
     public GameObject[] objectives;
+    [SerializeField] GameObject[] extraEffects;
     private Animator animator;
 
     [Header("CutScene")]
     [SerializeField] Camera cam;
-    [SerializeField] ScreenFXController screenFXController;
+    [SerializeField] BlackFadeScript blackFade;
     [SerializeField] PlayerScript player;
-    private string transitionCam = "CutScene";
     private bool startFade;
     private bool cutSceneComplete;
 
     [HideInInspector]
     public bool objectivesComplete = false;
-    private bool startMoving;
 
     private void Awake()
     {
+        Array.ForEach(extraEffects, obj => obj.SetActive(false));
         animator = GetComponent<Animator>();
         animator.enabled = false;
         if(cam != null) cam.enabled = false;
@@ -48,39 +51,44 @@ public class GateScript : MonoBehaviour
             }
             else
             {
-                if (!startFade)
-                {
-                    screenFXController.EnableFadeInOut();
-                    startFade = true;
-                }
-                if (screenFXController.state == ScreenFXController.ScreenState.FadingOut && startFade)
-                {
-                    animator.enabled = true;
-                    if (transitionCam.CompareTo("CutScene") == 0)
-                    {
-                        player.currentAction = PlayerScript.Action.CutScene;
-                        player.ResetAnimation();
-                        player.cam.SetActive(false);
-                        cam.enabled = true;
-                        player.UIManager.GetComponent<Canvas>().enabled = false;
-                    }
-                    else
-                    {
-                        player.currentAction = PlayerScript.Action.None;
-                        player.cam.SetActive(true);
-                        cam.enabled = false;
-                        player.UIManager.GetComponent<Canvas>().enabled = true;
-                        startFade = true;
-                        cutSceneComplete = true;
-                    }
-                }
+                StartCoroutine(GateCutscene());
+                cutSceneComplete = true;
             }
         }   
     }
 
-    public void TriggerFade(string transitionCam)
+    IEnumerator GateCutscene()
     {
-        this.transitionCam = transitionCam;
+        //Initial fade in and out
+        startFade = true;
+        yield return new WaitForSeconds(blackFade.StartFade(0.5f));
+        cam.enabled = true;
+        player.setCutSceneState();
+        yield return new WaitForSeconds(blackFade.StartFade(0));
+        animator.enabled = true;
+
+        //wait for callback
+        while (startFade)
+        {
+            yield return null;
+        }
+
+        //Return fade in and out
+        yield return new WaitForSeconds(blackFade.StartFade(0.5f));
+        player.disableCutSceneState();
+        cam.enabled = false;
+        yield return new WaitForSeconds(blackFade.StartFade(0));
+        yield break;
+
+
+    }
+
+    public void TriggerExtra()
+    {
+        if (extraEffects.Length > 0) Array.ForEach(extraEffects, obj => obj.SetActive(true));
+    }
+    public void TriggerFade()
+    {
         startFade = false;
     }
 }

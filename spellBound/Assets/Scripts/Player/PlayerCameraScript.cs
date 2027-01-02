@@ -6,18 +6,28 @@ public class PlayerCameraScript : MonoBehaviour
 
     private float xRotation;
     private float yRotation;
+    private bool inDeathAnim;
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
     }
-
+    public void SetDeathCam(bool enabled)
+    {
+        inDeathAnim = enabled;
+        GetComponent<SphereCollider>().enabled = enabled;
+        //Only turn on collider during death bc it causes too many problems
+    }
 
     // Update is called once per frame
     void Update()
     {
-        transform.position = player.position;
+        GetComponent<Rigidbody>().MovePosition(player.position);
+        //transform.position = player.position;
         //transform.position = new Vector3(player.position.x, player.position.y+1, player.position.z);
-        rotateCamera();
+        if (!inDeathAnim)
+        {
+            rotateCamera();
+        }
     }
 
     private void rotateCamera()

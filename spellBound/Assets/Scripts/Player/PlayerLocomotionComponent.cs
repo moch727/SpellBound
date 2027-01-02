@@ -6,29 +6,25 @@ public class PlayerLocomotionComponent : MonoBehaviour
     private PlayerScript playerScript;
     private Rigidbody rb;
 
-    //private PlayerInput playerInput;
-
     [HideInInspector] public Vector2 horizontalMovementInput;
 
     [SerializeField] private float velocity = 4f;
     [SerializeField] private float acceleration = 7f;
+    [SerializeField] private float dodgeMagnitude;
 
     [SerializeField] float maxSlopeAngle;
     private RaycastHit hit;
 
-    public bool camRotation = true;
-
     void Start()
     {
         playerScript = GetComponent<PlayerScript>();
-        //playerInput = GetComponent<PlayerInput>();
-
         rb = GetComponent<Rigidbody>();
     }
 
     void FixedUpdate()
     {
-        if (camRotation) //camRotation
+        //camRotation
+        if (playerScript.currentAction != PlayerScript.Action.CutScene || playerScript.currentAction != PlayerScript.Action.Interact) //camRotation
         {
             faceForward();
         }
@@ -75,9 +71,8 @@ public class PlayerLocomotionComponent : MonoBehaviour
 
     public void Dodge()
     {
-        float magnitude = 4f;
         if (OnSlope()) rb.useGravity = true;
-        rb.AddForce(rb.linearVelocity.normalized * magnitude, ForceMode.Impulse);
+        rb.AddForce(rb.linearVelocity.normalized * dodgeMagnitude, ForceMode.Impulse);
     }
     public void rotate()
     {

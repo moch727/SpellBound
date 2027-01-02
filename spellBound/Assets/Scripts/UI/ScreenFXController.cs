@@ -4,7 +4,6 @@ using static UnityEngine.Rendering.DebugUI;
 
 public class ScreenFXController : MonoBehaviour
 {
-    [SerializeField] ScriptableRendererFeature effectRenderer;
     [SerializeField] PlayerScript player; //For tracking hp
 
     [Header("Hurt oscillation")]
@@ -19,7 +18,7 @@ public class ScreenFXController : MonoBehaviour
 
     //For Fade in and out
     [SerializeField] float fadeSpeed;
-    private float originalIntensity;
+    private float originalIntensity = 1.5f;
     private float fadeTargetValue;
 
     public enum ScreenState
@@ -28,19 +27,20 @@ public class ScreenFXController : MonoBehaviour
     }
 
     public ScreenState state;
-    private void Awake()
+    void Start()
     {
-        darkenEffect.SetFloat("_ScreenPower", 1.5f);
+        darkenEffect.SetFloat("_ScreenIntensity", 2f);
+        darkenEffect.SetFloat("_ScreenPower", 0f);
+        state = ScreenState.Black;
+        Fadeout();
+        Debug.Log(state);
     }
 
-    void LateUpdate()
+    void Update()
     {
-        if (player != null && state == ScreenState.None && player.currentAction != PlayerScript.Action.CutScene) ManageHurtEffect();
+        if (player != null && state == ScreenState.None && player.currentAction != PlayerScript.Action.CutScene && player.currentAction != PlayerScript.Action.Dead) ManageHurtEffect();
         if (state == ScreenState.FadeInOut) ManageFadeInOut();
-        if (state == ScreenState.FadingIn || state == ScreenState.FadingOut)
-        {
-            ManageFade(fadeTargetValue);
-        }
+        if (state == ScreenState.FadingIn || state == ScreenState.FadingOut) ManageFade(fadeTargetValue);
     }
 
     public void FadeIn()
@@ -108,7 +108,7 @@ public class ScreenFXController : MonoBehaviour
             darkenEffect.SetFloat("_ScreenPower", Mathf.MoveTowards(darkenEffect.GetFloat("_ScreenPower"), 1.5f, Time.deltaTime * fadeSpeed));
         }
 
-        if (player.combat.health / (float)player.combat.maxHealth <= 0.3f)
+        if (player.combat.healthManager.getHealthPercent() <= 0.3f)
         {
             if (!flash)
             {
