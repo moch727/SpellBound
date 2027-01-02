@@ -209,7 +209,7 @@ ModelImporter:
       - time: 0.32628295
         functionName: EnableDamagebox
         data: 
-        objectReferenceParameter: {instanceID: 0}
+        objectReferenceParameter: {fileID: 8475491197590333196, guid: b2adfee2d39c7824dba2fab89fe5b8b4, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
@@ -324,6 +324,13 @@ ModelImporter:
         functionName: DisableDamagebox
         data: 
         objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.63658494
+        functionName: PlayImpactEffect
+        data: 
+        objectReferenceParameter: {fileID: 2478552401701533275, guid: 4d06cd2f5bf52d443b2facadcd0c635a, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0

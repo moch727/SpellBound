@@ -47,13 +47,14 @@ public class EnemyCombat : MonoBehaviour
     public float baseXP;
     public float combatWalkSpeed;
 
-    void Awake()
+    void Start()
     {
         aiScript = GetComponent<AIScript>();
         enemyAnimator = GetComponent<EnemyAnimator>();
 
         //Sort attacklist by attack range
-        //Array.Sort(attackList, (attack1, attack2) => attack1.attackRange - attack2.attackRange);
+        Array.Sort(attackList, (attack1, attack2) => attack1.attackRange - attack2.attackRange);
+        //Array.ForEach(attackList, s => Debug.Log(s));
         maxAttackRange = attackList[attackList.Length - 1].attackRange;
 //        GetComponent<BehaviorGraphAgent>().SetVariableValue("AttackDistance", (int) maxAttackRange);
     }

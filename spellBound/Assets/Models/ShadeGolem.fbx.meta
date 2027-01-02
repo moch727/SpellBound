@@ -123,7 +123,7 @@ ModelImporter:
       - time: 0.47168228
         functionName: EnableDamagebox
         data: 
-        objectReferenceParameter: {instanceID: 0}
+        objectReferenceParameter: {fileID: 8475491197590333196, guid: b2adfee2d39c7824dba2fab89fe5b8b4, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
@@ -145,6 +145,13 @@ ModelImporter:
         functionName: StopTracking
         data: 
         objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.5208231
+        functionName: PlayImpactEffect
+        data: 
+        objectReferenceParameter: {fileID: 2478552401701533275, guid: a2ef24b31eb0c5e468710ec1b2adbd44, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
@@ -184,14 +191,21 @@ ModelImporter:
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.25371587
-        functionName: EnableDamagebox
+      - time: 0.14956927
+        functionName: StopTracking
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0
-      - time: 0.64147496
+      - time: 0.25371587
+        functionName: EnableDamagebox
+        data: 
+        objectReferenceParameter: {fileID: 8475491197590333196, guid: b2adfee2d39c7824dba2fab89fe5b8b4, type: 3}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.51045376
         functionName: DisableDamagebox
         data: 
         objectReferenceParameter: {instanceID: 0}
@@ -200,13 +214,6 @@ ModelImporter:
         messageOptions: 0
       - time: 0.881666
         functionName: ResetState
-        data: 
-        objectReferenceParameter: {instanceID: 0}
-        floatParameter: 0
-        intParameter: 0
-        messageOptions: 0
-      - time: 0.14956927
-        functionName: StopTracking
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

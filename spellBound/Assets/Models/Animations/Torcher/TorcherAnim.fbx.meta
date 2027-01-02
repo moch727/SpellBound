@@ -94,7 +94,7 @@ ModelImporter:
       - time: 0.43884704
         functionName: EnableDamagebox
         data: 
-        objectReferenceParameter: {instanceID: 0}
+        objectReferenceParameter: {fileID: 1367619002952535313, guid: 664c64bbb000f5e428ca3b8f7e0ea923, type: 3}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0

@@ -1,3 +1,4 @@
+using System;
 using Unity.Behavior;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -8,6 +9,7 @@ public class EnemyAnimator : MonoBehaviour
     private EnemyCombat enemyCombat;
     private Animator animator;
     [SerializeField] GameObject attachPointEffect;
+    private GameObject trailEffect;
     public virtual void Awake()
     {
         aiScript = GetComponent<AIScript>();
@@ -57,6 +59,10 @@ public class EnemyAnimator : MonoBehaviour
         enemyCombat.SetCurrentAttack(null);
         aiScript.agent.enabled = true;
     }
+    public void PlayImpactEffect(GameObject effect)
+    {
+        GameObject.Instantiate(effect, enemyCombat.getCurrentAttack().meleeDamageBox.transform.position - Vector3.up * 1f, Quaternion.identity);
+    }
     public void ChainAttack(int animID)
     {
         aiScript.ChainAttack(animID);
@@ -91,13 +97,23 @@ public class EnemyAnimator : MonoBehaviour
     {
         enemyCombat.FireSpell();
     }
-    public void EnableDamagebox()
+    public void EnableDamagebox(AnimationEvent aEvent)
     {
         enemyCombat.SetAttackDamageBox(true);
+        if(aEvent.objectReferenceParameter != null)
+        {
+            GameObject pTrail = (GameObject) aEvent.objectReferenceParameter;
+            trailEffect = GameObject.Instantiate(pTrail, enemyCombat.getCurrentAttack().meleeDamageBox.transform);
+        }
     }
     public void DisableDamagebox()
     {
         enemyCombat.SetAttackDamageBox(false);
+        if(trailEffect != null)
+        {
+            Destroy(trailEffect);
+            trailEffect = null;
+        }
     }
     public void Terminate()
     {
