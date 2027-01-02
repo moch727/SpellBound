@@ -33,7 +33,7 @@ public class EntityHealthScript : MonoBehaviour
         else health += amount;
     }
 
-    public void reduceHealth(int damage)
+    public virtual void reduceHealth(int damage)
     {
         health -=  damage * (1-defense);
         if (health <= 0)
@@ -61,7 +61,7 @@ public class EntityHealthScript : MonoBehaviour
     {
         return defense;
     }
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent<IHitbox>(out IHitbox hitbox) && !hitbox.isOwner(gameObject.tag))
         {

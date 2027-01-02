@@ -122,35 +122,7 @@ public class AIScript : MonoBehaviour
             if (target == null) patrol();
             else if (canMove) //Target found and can move
             {
-                // Debug.Log(Vector3.Distance(target.transform.position, gameObject.transform.position));
-                agent.SetDestination(target.transform.position);
-                agent.speed = enemyCombat.getCombatWalkSpeed();
-                float distanceToTarget = Vector3.Distance(gameObject.transform.position, target.transform.position);
-
-                if (distanceToTarget > enemyCombat.getMaxAttackRange() + 0.1f && state == AIState.None) //If distance is too far for ai to attack at all
-                {
-                    enemyCombat.SetCurrentAttack(null);
-                }
-                else if (enemyCombat.getCurrentAttack() == null)
-                {
-                    EnemyCombat.AttackData ad = enemyCombat.selectAttack(distanceToTarget, type);
-                    agent.stoppingDistance = ad.attackRange;
-                }
-
-                if (distanceToTarget > agent.stoppingDistance)
-                {
-                    enemyAnimator.animateWalk(true);
-                }
-                else
-                {
-                    enemyAnimator.animateAttack();
-                    state = AIState.Attack;
-                    // if (state == AIState.None) //verify if center of ai is blocked by obstacle? also check if ai is facing player
-                    // {
-                    //     enemyAnimator.animateAttack();
-                    //     state = AIState.Attack;
-                    // }
-                }
+                SelectCombatAction();
             }
         }
         else
@@ -176,6 +148,39 @@ public class AIScript : MonoBehaviour
             }
         }
 
+    }
+
+    private void SelectCombatAction()
+    {
+        // Debug.Log(Vector3.Distance(target.transform.position, gameObject.transform.position));
+        agent.SetDestination(target.transform.position);
+        agent.speed = enemyCombat.getCombatWalkSpeed();
+        float distanceToTarget = Vector3.Distance(gameObject.transform.position, target.transform.position);
+
+        if (distanceToTarget > enemyCombat.getMaxAttackRange() + 0.1f && state == AIState.None) //If distance is too far for ai to attack at all
+        {
+            enemyCombat.SetCurrentAttack(null);
+        }
+        else if (enemyCombat.getCurrentAttack() == null)
+        {
+            EnemyCombat.AttackData ad = enemyCombat.selectAttack(distanceToTarget, type);
+            agent.stoppingDistance = ad.attackRange;
+        }
+
+        if (distanceToTarget > agent.stoppingDistance)
+        {
+            enemyAnimator.animateWalk(true);
+        }
+        else
+        {
+            enemyAnimator.animateAttack();
+            state = AIState.Attack;
+            // if (state == AIState.None) //verify if center of ai is blocked by obstacle? also check if ai is facing player
+            // {
+            //     enemyAnimator.animateAttack();
+            //     state = AIState.Attack;
+            // }
+        }
     }
 
     public EntityHealthScript getHealthManager()

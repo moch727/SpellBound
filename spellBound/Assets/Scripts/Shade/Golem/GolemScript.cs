@@ -42,33 +42,7 @@ public class GolemScript : MonoBehaviour
         srcList = new WaveSrcScript[3];
     }
     
-    public void StartWavePhase()
-    {
-        ResetWavePhase();
 
-        barrierEffect = enemyCombat.getSpell().GetComponent<ParticleSystem>();
-        prevDefense = healthManager.getDefense();
-        healthManager.setDefense(0.95f);
-        for (int i = 0; i < srcList.Length; i++)
-        {
-            Vector3 randomPosition = transform.position;
-
-            while(Vector3.Distance(transform.position, randomPosition) < 2) //Find a position that is at least 2m away from golem
-            {
-                float randomX = Random.Range(minPosition.x, maxPosition.x);
-                float randomZ = Random.Range(minPosition.z, maxPosition.z);
-
-                randomPosition = new Vector3(randomX, -0, randomZ);
-            }
-
-
-            GameObject src = GameObject.Instantiate(waveSrc, randomPosition, Quaternion.identity);
-
-            srcList[i] = src.GetComponent<WaveSrcScript>();
-            srcList[i].golemOwner = this;
-            srcList[i].InitiateSrc();
-        }
-    }
 
     private void UpdateWavePhase()
     {
@@ -156,6 +130,35 @@ public class GolemScript : MonoBehaviour
         }
     }
 
+    //Animation events
+    public void StartWavePhase()
+    {
+        ResetWavePhase();
+
+        barrierEffect = enemyCombat.getSpell().GetComponent<ParticleSystem>();
+        prevDefense = healthManager.getDefense();
+        healthManager.setDefense(0.95f);
+        for (int i = 0; i < srcList.Length; i++)
+        {
+            Vector3 randomPosition = transform.position;
+
+            while (Vector3.Distance(transform.position, randomPosition) < 2) //Find a position that is at least 2m away from golem
+            {
+                float randomX = Random.Range(minPosition.x, maxPosition.x);
+                float randomZ = Random.Range(minPosition.z, maxPosition.z);
+
+                randomPosition = new Vector3(randomX, -0, randomZ);
+            }
+
+
+            GameObject src = GameObject.Instantiate(waveSrc, randomPosition, Quaternion.identity);
+
+            srcList[i] = src.GetComponent<WaveSrcScript>();
+            srcList[i].golemOwner = this;
+            srcList[i].InitiateSrc();
+        }
+    }
+
     public void ResetDefense(int i)
     {
         if (i == 0)
@@ -168,6 +171,7 @@ public class GolemScript : MonoBehaviour
         }
 
     }
+    
     //public void PrepareAttack(GameObject spellObject)
     //{
     //    Debug.Log("GolemScript");

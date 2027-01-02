@@ -13171,7 +13171,7 @@ PrefabInstance:
       addedObject: {fileID: 391554345}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b178ab60b97e3aa4ca8d288394144a59, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 391554346}
+      addedObject: {fileID: 391554349}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b178ab60b97e3aa4ca8d288394144a59, type: 3}
       insertIndex: -1
       addedObject: {fileID: 391554348}
@@ -13328,21 +13328,6 @@ MonoBehaviour:
   stunEffect: {fileID: 8294947810415399850, guid: 7a16f43b4abbc0846a15aa17f7ba39bd, type: 3}
   minPosition: {x: 27.39, y: -0.0032544136, z: -10.85}
   maxPosition: {x: 49.66, y: -0.0032544136, z: -0.9}
---- !u!114 &391554346
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 391554338}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2074ff17bfcb81409de7604e8576d1b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MAXHEALTH: 50
-  INITIALDEFENSE: 10
-  health: 0
 --- !u!114 &391554347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13394,6 +13379,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attachPointEffect: {fileID: 0}
+--- !u!114 &391554349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391554338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b46ee8bbc8ede1b4288ea4c501193492, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MAXHEALTH: 50
+  INITIALDEFENSE: 10
+  health: 0
 --- !u!4 &392070930 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6849389636469296854, guid: 8e238ad4d198f004aa4cdc35934b7a40, type: 3}
@@ -16897,7 +16897,7 @@ PrefabInstance:
     - target: {fileID: 5647011673297298449, guid: ae3ba68e17418f74dbc2a21752da8bde, type: 3}
       propertyPath: healthManager
       value: 
-      objectReference: {fileID: 391554346}
+      objectReference: {fileID: 0}
     - target: {fileID: 5647011673297298449, guid: ae3ba68e17418f74dbc2a21752da8bde, type: 3}
       propertyPath: meleeAIScript
       value: 
@@ -22088,7 +22088,7 @@ MonoBehaviour:
   patrolWalkSpeed: 1
   state: 1
   mud: {fileID: 0}
-  healthUI: {fileID: 475626082}
+  healthUI: {fileID: 0}
   target: {fileID: 0}
   canRotate: 1
   canMove: 1
@@ -83880,7 +83880,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5277215929254699171, guid: 8e238ad4d198f004aa4cdc35934b7a40, type: 3}
       propertyPath: dodgeMagnitude
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8213406473477461640, guid: 8e238ad4d198f004aa4cdc35934b7a40, type: 3}
       propertyPath: m_Mass
