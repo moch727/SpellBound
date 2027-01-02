@@ -13178,6 +13178,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b178ab60b97e3aa4ca8d288394144a59, type: 3}
       insertIndex: -1
       addedObject: {fileID: 391554347}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b178ab60b97e3aa4ca8d288394144a59, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 391554350}
   m_SourcePrefab: {fileID: 100100000, guid: b178ab60b97e3aa4ca8d288394144a59, type: 3}
 --- !u!1 &391554338 stripped
 GameObject:
@@ -13351,11 +13354,6 @@ MonoBehaviour:
     attackRange: 4
     attackDamage: 15
     meleeDamageBox: {fileID: 1657676268}
-  - attackName: Wave
-    animID: 2
-    attackRange: 20
-    attackDamage: 0
-    meleeDamageBox: {fileID: 0}
   - attackName: MudBall
     animID: 3
     attackRange: 10
@@ -13394,6 +13392,46 @@ MonoBehaviour:
   MAXHEALTH: 50
   INITIALDEFENSE: 10
   health: 0
+--- !u!114 &391554350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391554338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6be00d2a734447e4d98c6a89360b3ec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackList:
+  - attackName: QuickSwipe
+    animID: 0
+    attackRange: 3
+    attackDamage: 5
+    meleeDamageBox: {fileID: 457989195}
+  - attackName: Slam
+    animID: 1
+    attackRange: 4
+    attackDamage: 15
+    meleeDamageBox: {fileID: 1657676268}
+  - attackName: Wave
+    animID: 2
+    attackRange: 20
+    attackDamage: 0
+    meleeDamageBox: {fileID: 0}
+  - attackName: MudBall
+    animID: 3
+    attackRange: 10
+    attackDamage: 0
+    meleeDamageBox: {fileID: 0}
+  spellAttackList: []
+  specialAttack:
+    attackName: Wave
+    animID: 2
+    attackRange: 10
+    attackDamage: 0
+    meleeDamageBox: {fileID: 0}
 --- !u!4 &392070930 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6849389636469296854, guid: 8e238ad4d198f004aa4cdc35934b7a40, type: 3}
@@ -33098,7 +33136,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0, z: 0.00284}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1092670711}
@@ -40767,7 +40805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3479227779303399685, guid: ae3ba68e17418f74dbc2a21752da8bde, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 35.59999
+      value: 135
       objectReference: {fileID: 0}
     - target: {fileID: 3479227779303399685, guid: ae3ba68e17418f74dbc2a21752da8bde, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

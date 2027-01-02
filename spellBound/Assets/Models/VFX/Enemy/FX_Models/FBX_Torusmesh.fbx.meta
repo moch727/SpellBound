@@ -112,5 +112,5 @@ AssetOrigin:
   productId: 270114
   packageName: Stylized Water Effect Pack
   packageVersion: 1.0
-  assetPath: Assets/NamuFX/_SharedAssets/Models/FX_Models/FBX_Torusmesh.fbx
+  assetPath: Assets/Models/VFX/Enemy/FX_Models/FBX_Torusmesh.fbx
   uploadId: 640167
